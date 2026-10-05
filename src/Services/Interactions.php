@@ -35,7 +35,7 @@ final class Interactions
             'c' => $connection->id,
             'u' => $user->id,
             'm' => $member,
-            'x' => time() + self::LINK_TTL_SECONDS,
+            'x' => now()->timestamp + self::LINK_TTL_SECONDS,
         ], JSON_THROW_ON_ERROR));
     }
 
@@ -55,7 +55,7 @@ final class Interactions
         if (! is_array($data)
             || (int) ($data['c'] ?? 0) !== $connection->id
             || ($data['m'] ?? null) !== $member
-            || (int) ($data['x'] ?? 0) < time()) {
+            || (int) ($data['x'] ?? 0) < now()->timestamp) {
             return null;
         }
 

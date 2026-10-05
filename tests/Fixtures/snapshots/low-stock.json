@@ -1,0 +1,64 @@
+{
+    "text": "Low stock: Hex bolt M8: 4 on hand (minimum 10).",
+    "blocks": [
+        {
+            "type": "header",
+            "text": {
+                "type": "plain_text",
+                "text": ":warning: Low stock: Hex bolt M8",
+                "emoji": true
+            }
+        },
+        {
+            "type": "section",
+            "text": {
+                "type": "mrkdwn",
+                "text": "4 on hand (minimum 10)."
+            }
+        },
+        {
+            "type": "section",
+            "fields": [
+                {
+                    "type": "mrkdwn",
+                    "text": "*SKU*\nHB-M8"
+                },
+                {
+                    "type": "mrkdwn",
+                    "text": "*On hand*\n4"
+                },
+                {
+                    "type": "mrkdwn",
+                    "text": "*Minimum*\n10"
+                },
+                {
+                    "type": "mrkdwn",
+                    "text": "*Category*\nFasteners"
+                }
+            ]
+        },
+        {
+            "type": "actions",
+            "elements": [
+                {
+                    "type": "button",
+                    "action_id": "inventoros_open",
+                    "text": {
+                        "type": "plain_text",
+                        "text": "Open in Inventoros"
+                    },
+                    "url": "https://inventory.example.com/products/12"
+                }
+            ]
+        },
+        {
+            "type": "context",
+            "elements": [
+                {
+                    "type": "mrkdwn",
+                    "text": "Acme Hardware · Low stock · <!date^1791203696^{date_short_pretty} {time}|2026-10-05 12:34 UTC>"
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,98 @@
+{
+    "text": "Approval needed: purchase order PO-1007: Bolt Supply, USD 5,000.00",
+    "blocks": [
+        {
+            "type": "header",
+            "text": {
+                "type": "plain_text",
+                "text": ":raised_hand: Approval needed: purchase order PO-1007",
+                "emoji": true
+            }
+        },
+        {
+            "type": "section",
+            "text": {
+                "type": "mrkdwn",
+                "text": "Bolt Supply, USD 5,000.00"
+            }
+        },
+        {
+            "type": "section",
+            "fields": [
+                {
+                    "type": "mrkdwn",
+                    "text": "*Requested by*\nRae Requester"
+                },
+                {
+                    "type": "mrkdwn",
+                    "text": "*Amount*\n5,000.00"
+                },
+                {
+                    "type": "mrkdwn",
+                    "text": "*Reference*\nPO-1007"
+                }
+            ]
+        },
+        {
+            "type": "actions",
+            "elements": [
+                {
+                    "type": "button",
+                    "action_id": "inventoros_open",
+                    "text": {
+                        "type": "plain_text",
+                        "text": "Open in Inventoros"
+                    },
+                    "url": "https://inventory.example.com/purchase-orders/7"
+                },
+                {
+                    "type": "button",
+                    "action_id": "inventoros_approve",
+                    "style": "primary",
+                    "text": {
+                        "type": "plain_text",
+                        "text": "Approve"
+                    },
+                    "value": "{\"t\":\"purchase_order\",\"i\":7}",
+                    "confirm": {
+                        "title": {
+                            "type": "plain_text",
+                            "text": "Approve this request?"
+                        },
+                        "text": {
+                            "type": "plain_text",
+                            "text": "It is approved as your Inventoros user, with your permissions."
+                        },
+                        "confirm": {
+                            "type": "plain_text",
+                            "text": "Approve"
+                        },
+                        "deny": {
+                            "type": "plain_text",
+                            "text": "Cancel"
+                        }
+                    }
+                },
+                {
+                    "type": "button",
+                    "action_id": "inventoros_reject",
+                    "style": "danger",
+                    "text": {
+                        "type": "plain_text",
+                        "text": "Reject"
+                    },
+                    "value": "{\"t\":\"purchase_order\",\"i\":7}"
+                }
+            ]
+        },
+        {
+            "type": "context",
+            "elements": [
+                {
+                    "type": "mrkdwn",
+                    "text": "Acme Hardware · Approval requested · <!date^1791201600^{date_short_pretty} {time}|2026-10-05 12:00 UTC>"
+                }
+            ]
+        }
+    ]
+}

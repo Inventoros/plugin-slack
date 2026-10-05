@@ -113,7 +113,7 @@ return [
         'reject' => 'Reject',
         'cancel' => 'Cancel',
         'confirm_title' => 'Approve this request?',
-        'confirm_text' => 'Approve :title as your Inventoros user.',
+        'confirm_text' => 'It is approved as your Inventoros user, with your permissions.',
     ],
 
     'digest' => [

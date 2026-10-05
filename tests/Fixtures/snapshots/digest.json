@@ -1,0 +1,39 @@
+{
+    "text": "2 Inventoros updates",
+    "blocks": [
+        {
+            "type": "header",
+            "text": {
+                "type": "plain_text",
+                "text": ":newspaper: 2 Inventoros updates",
+                "emoji": true
+            }
+        },
+        {
+            "type": "context",
+            "elements": [
+                {
+                    "type": "mrkdwn",
+                    "text": "Hourly digest · Acme Hardware · 1 Low stock, 1 Approval requested"
+                }
+            ]
+        },
+        {
+            "type": "divider"
+        },
+        {
+            "type": "section",
+            "text": {
+                "type": "mrkdwn",
+                "text": ":warning: *<https://inventory.example.com/products/12|Low stock: Hex bolt M8>*\n4 on hand (minimum 10)."
+            }
+        },
+        {
+            "type": "section",
+            "text": {
+                "type": "mrkdwn",
+                "text": ":raised_hand: *<https://inventory.example.com/purchase-orders/7|Approval needed: purchase order PO-1007>*\nBolt Supply, USD 5,000.00"
+            }
+        }
+    ]
+}
