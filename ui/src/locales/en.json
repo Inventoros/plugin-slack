@@ -1,5 +1,7 @@
 {
     "nav": {
+        "title": "Slack",
+        "slackLog": "Slack log",
         "channels": "Channels",
         "rules": "Rules",
         "log": "Delivery log",

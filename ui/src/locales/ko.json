@@ -1,5 +1,7 @@
 {
     "nav": {
+        "title": "Slack",
+        "slackLog": "Slack 로그",
         "channels": "채널",
         "rules": "규칙",
         "log": "전송 기록",

@@ -167,6 +167,7 @@ final class SlackPlugin
     {
         register_menu_item([
             'label' => 'Slack',
+            'label_key' => 'plugins.'.self::SLUG.'.nav.title',
             'route' => self::ROUTE.'settings',
             'permission' => Permissions::manage(),
             'position' => 900,
@@ -176,6 +177,7 @@ final class SlackPlugin
         if (Permissions::canRegister()) {
             register_menu_item([
                 'label' => 'Slack log',
+                'label_key' => 'plugins.'.self::SLUG.'.nav.slackLog',
                 'route' => self::ROUTE.'log',
                 'permission' => Permissions::VIEW_LOG,
                 'position' => 901,

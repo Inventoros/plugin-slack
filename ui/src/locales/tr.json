@@ -1,5 +1,7 @@
 {
     "nav": {
+        "title": "Slack",
+        "slackLog": "Slack günlüğü",
         "channels": "Kanallar",
         "rules": "Kurallar",
         "log": "Gönderim günlüğü",
