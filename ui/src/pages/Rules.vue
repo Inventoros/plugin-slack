@@ -161,7 +161,7 @@ const scheduleSummary = (rule) => {
                         <tr v-for="rule in rules" :key="rule.id">
                             <td>
                                 <div>{{ rule.name }}</div>
-                                <div class="slack-muted"># {{ rule.channel }}</div>
+                                <div class="slack-muted">{{ t('rules.channel') }}: {{ rule.channel }}</div>
                                 <Badge v-if="!rule.is_active" size="sm">{{ t('common.inactive') }}</Badge>
                             </td>
                             <td>
@@ -173,7 +173,7 @@ const scheduleSummary = (rule) => {
                             <td class="slack-muted">{{ scheduleSummary(rule) }}</td>
                             <td>
                                 <div class="slack-row-actions">
-                                    <Button size="sm" variant="secondary" @click="toggleActive(rule)">{{ rule.is_active ? t('common.inactive') : t('common.active') }}</Button>
+                                    <Button size="sm" variant="secondary" @click="toggleActive(rule)">{{ rule.is_active ? t('common.turnOff') : t('common.turnOn') }}</Button>
                                     <Button size="sm" variant="ghost" @click="open(rule)">{{ t('common.edit') }}</Button>
                                     <Button size="sm" variant="ghost" @click="remove(rule)">{{ t('common.delete') }}</Button>
                                 </div>

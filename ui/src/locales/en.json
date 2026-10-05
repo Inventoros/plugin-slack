@@ -18,6 +18,8 @@
         "none": "None",
         "confirmDelete": "Delete {name}? This cannot be undone.",
         "optional": "Optional",
+        "turnOn": "Turn on",
+        "turnOff": "Turn off",
         "keepBlank": "Leave blank to keep the saved value."
     },
     "limited": {
