@@ -57,6 +57,42 @@ final class ManifestTest extends TestCase
         }
     }
 
+    public function test_the_ui_bundle_carries_every_locale(): void
+    {
+        // The browser bundle must ship every locale file, not just English:
+        // a page opened in French or German shows English otherwise.
+        $flatten = function (array $tree) use (&$flatten): array {
+            $values = [];
+            foreach ($tree as $value) {
+                $values = array_merge($values, is_array($value) ? $flatten($value) : [(string) $value]);
+            }
+
+            return $values;
+        };
+
+        $bundle = (string) file_get_contents(dirname(__DIR__, 2).'/dist/'.$this->manifest()['ui']['entry']);
+        $locales = [];
+        foreach (glob(dirname(__DIR__, 2).'/ui/src/locales/*.json') as $file) {
+            $locales[basename($file, '.json')] = $flatten(json_decode((string) file_get_contents($file), true));
+        }
+
+        $this->assertGreaterThan(1, count($locales));
+
+        foreach ($locales as $locale => $values) {
+            $others = array_merge(...array_values(array_diff_key($locales, [$locale => true])));
+            $own = array_values(array_filter(
+                array_unique(array_diff($values, $others)),
+                fn (string $value) => mb_strlen($value) > 3 && strpbrk($value, '"{}'.chr(39).chr(10).chr(92)) === false,
+            ));
+
+            $this->assertNotEmpty($own, "{$locale}.json has strings of its own");
+
+            foreach (array_slice($own, 0, 5) as $value) {
+                $this->assertStringContainsString($value, $bundle, "dist bundle is missing the {$locale} locale (run: cd ui && npm run build)");
+            }
+        }
+    }
+
     public function test_every_table_the_plugin_creates_carries_its_prefix(): void
     {
         foreach (glob(dirname(__DIR__, 2).'/database/migrations/*.php') as $file) {
