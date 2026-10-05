@@ -31,6 +31,16 @@ final class SlackPlugin
     public const SLUG = 'slack';
 
     /**
+     * Prefix of every route name the plugin registers (core never uses plg.*).
+     */
+    public const ROUTE = 'plg.'.self::SLUG.'.';
+
+    /**
+     * URI of the plugin's pages and web routes (core never uses /p/).
+     */
+    public const URI = 'p/'.self::SLUG;
+
+    /**
      * @param  array<string, mixed>  $manifest
      */
     public function __construct(
@@ -82,17 +92,18 @@ final class SlackPlugin
     }
 
     /**
-     * Writes are web-group routes under /slack/actions (session, CSRF,
+     * Writes are web-group routes under /p/slack/actions (session, CSRF,
      * two-factor), never on a URI a page uses. Slack's interactivity
      * requests come to /webhooks/plugins/slack/interactions/{connection},
      * outside the web group (no session, no CSRF): the Slack signature is
-     * the authentication there.
+     * the authentication there. That address is the one 1.0.0 showed, so
+     * the Request URL already saved in a Slack app keeps working.
      */
     private function registerRoutes(): void
     {
         Route::middleware(['web', 'auth', 'throttle:120,1'])
-            ->prefix(self::SLUG.'/actions')
-            ->name(self::SLUG.'.actions.')
+            ->prefix(self::URI.'/actions')
+            ->name(self::ROUTE.'actions.')
             ->group(function (): void {
                 Route::post('connections', [ActionsController::class, 'storeConnection'])->name('connections.store');
                 Route::put('connections/{connection}', [ActionsController::class, 'updateConnection'])->whereNumber('connection')->name('connections.update');
@@ -118,35 +129,35 @@ final class SlackPlugin
         Route::post('webhooks/plugins/'.self::SLUG.'/interactions/{connection}', InteractionController::class)
             ->middleware('throttle:120,1')
             ->whereNumber('connection')
-            ->name(self::SLUG.'.interactions');
+            ->name(self::ROUTE.'webhooks.interactions');
     }
 
     private function registerPages(): void
     {
-        register_page(self::SLUG.'.settings', 'Plugin::'.self::SLUG.'/Settings', [
-            'uri' => self::SLUG,
+        register_page(self::ROUTE.'settings', 'Plugin::'.self::SLUG.'/Settings', [
+            'uri' => self::URI,
             'title' => 'Slack',
             'permission' => Permissions::manage(),
             'props' => fn ($request, $user) => PageProps::settings($user),
         ]);
 
-        register_page(self::SLUG.'.rules', 'Plugin::'.self::SLUG.'/Rules', [
-            'uri' => self::SLUG.'/rules',
+        register_page(self::ROUTE.'rules', 'Plugin::'.self::SLUG.'/Rules', [
+            'uri' => self::URI.'/rules',
             'title' => 'Slack rules',
             'permission' => Permissions::manage(),
             'props' => fn ($request, $user) => PageProps::rules($user),
         ]);
 
-        register_page(self::SLUG.'.log', 'Plugin::'.self::SLUG.'/DeliveryLog', [
-            'uri' => self::SLUG.'/log',
+        register_page(self::ROUTE.'log', 'Plugin::'.self::SLUG.'/DeliveryLog', [
+            'uri' => self::URI.'/log',
             'title' => 'Slack delivery log',
             'permission' => Permissions::viewLog(),
             'props' => fn ($request, $user) => PageProps::log($request, $user),
         ]);
 
         // Any signed-in user may link their own Slack account.
-        register_page(self::SLUG.'.account', 'Plugin::'.self::SLUG.'/Account', [
-            'uri' => self::SLUG.'/account',
+        register_page(self::ROUTE.'account', 'Plugin::'.self::SLUG.'/Account', [
+            'uri' => self::URI.'/account',
             'title' => 'My Slack account',
             'props' => fn ($request, $user) => PageProps::account($request, $user),
         ]);
@@ -156,16 +167,16 @@ final class SlackPlugin
     {
         register_menu_item([
             'label' => 'Slack',
-            'route' => self::SLUG.'.settings',
+            'route' => self::ROUTE.'settings',
             'permission' => Permissions::manage(),
             'position' => 900,
-            'active_routes' => [self::SLUG.'.settings', self::SLUG.'.rules'],
+            'active_routes' => [self::ROUTE.'settings', self::ROUTE.'rules'],
         ]);
 
         if (Permissions::canRegister()) {
             register_menu_item([
                 'label' => 'Slack log',
-                'route' => self::SLUG.'.log',
+                'route' => self::ROUTE.'log',
                 'permission' => Permissions::VIEW_LOG,
                 'position' => 901,
             ]);

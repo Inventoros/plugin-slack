@@ -30,7 +30,7 @@ use Inventoros\Plugins\Slack\Support\Background;
 use Inventoros\Plugins\Slack\Support\Permissions;
 
 /**
- * Every write the plugin's pages make, under /slack/actions (web group:
+ * Every write the plugin's pages make, under /p/slack/actions (web group:
  * session, CSRF, two-factor). Each action checks the permission on the
  * server and resolves records inside the user's organization only; a record
  * of another organization is a 404.

@@ -21,7 +21,7 @@ async function signIn(page: Page) {
 test('add a channel and a rule from the pages', async ({ page }) => {
     await signIn(page);
 
-    await page.goto('/slack', { waitUntil: 'networkidle' });
+    await page.goto('/p/slack', { waitUntil: 'networkidle' });
     await page.getByRole('button', { name: 'Add channel' }).click();
     await page.locator('#slack-channel-name').fill('#receiving');
     await page.locator('#slack-channel-url').fill('https://hooks.slack.com/services/T024BE7LD/B07REC0001/receivingreceivingrecv');
@@ -37,7 +37,7 @@ test('add a channel and a rule from the pages', async ({ page }) => {
     await expect(page.getByText('Use an incoming webhook URL from Slack')).toBeVisible();
     await page.keyboard.press('Escape');
 
-    await page.goto('/slack/rules', { waitUntil: 'networkidle' });
+    await page.goto('/p/slack/rules', { waitUntil: 'networkidle' });
     await page.getByRole('button', { name: 'Add rule' }).click();
     await page.locator('#slack-rule-name').fill('Receiving alerts');
     await page.locator('#slack-rule-channel').selectOption({ label: '#receiving' });
@@ -56,7 +56,7 @@ test('add a channel and a rule from the pages', async ({ page }) => {
     await row.getByRole('button', { name: 'Turn off' }).click();
     await expect(page.getByRole('row', { name: /Receiving alerts/ })).toContainText('Off');
 
-    await page.goto('/slack/log', { waitUntil: 'networkidle' });
+    await page.goto('/p/slack/log', { waitUntil: 'networkidle' });
     await page.getByRole('button', { name: /^Failed/ }).click();
     await expect(page.getByText('Out of stock: Lock washer M6')).toBeVisible();
     await expect(page.getByText('Low stock: Hex bolt M8')).toHaveCount(0);

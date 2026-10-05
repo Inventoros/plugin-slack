@@ -29,7 +29,7 @@ const shot = (page: Page, name: string) => page.screenshot({ path: path.join(out
 test('slack pages', async ({ page }) => {
     await signIn(page);
 
-    await page.goto('/slack', { waitUntil: 'networkidle' });
+    await page.goto('/p/slack', { waitUntil: 'networkidle' });
     await expect(page.getByText('#warehouse-ops')).toBeVisible();
     const html = await page.content();
     expect(html).not.toContain('demoTokenDemoToken');
@@ -44,7 +44,7 @@ test('slack pages', async ({ page }) => {
     await page.screenshot({ path: path.join(out, 'add-channel.png') });
     await page.keyboard.press('Escape');
 
-    await page.goto('/slack/rules', { waitUntil: 'networkidle' });
+    await page.goto('/p/slack/rules', { waitUntil: 'networkidle' });
     await expect(page.getByText('Stock alerts, Toronto')).toBeVisible();
     await shot(page, 'rules');
 
@@ -54,10 +54,10 @@ test('slack pages', async ({ page }) => {
     await page.screenshot({ path: path.join(out, 'edit-rule.png'), fullPage: false });
     await page.keyboard.press('Escape');
 
-    await page.goto('/slack/log', { waitUntil: 'networkidle' });
+    await page.goto('/p/slack/log', { waitUntil: 'networkidle' });
     await expect(page.getByText('Out of stock: Lock washer M6')).toBeVisible();
     await shot(page, 'delivery-log');
 
-    await page.goto('/slack/account', { waitUntil: 'networkidle' });
+    await page.goto('/p/slack/account', { waitUntil: 'networkidle' });
     await shot(page, 'account');
 });

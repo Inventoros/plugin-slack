@@ -28,7 +28,7 @@ final class MessageBuilder
             appUrl: rtrim((string) config('app.url'), '/'),
             interactive: $connection !== null && $connection->acceptsInteractions(),
             digestPeriod: $delivery->rule?->digest,
-            logUrl: self::route('slack.log'),
+            logUrl: self::route('plg.slack.log'),
         );
 
         return match ($delivery->kind) {

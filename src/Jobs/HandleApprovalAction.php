@@ -114,9 +114,9 @@ final class HandleApprovalAction implements ShouldQueue
     public static function accountUrl(): string
     {
         try {
-            return route('slack.account');
+            return route('plg.slack.account');
         } catch (\Throwable) {
-            return rtrim((string) config('app.url'), '/').'/slack/account';
+            return rtrim((string) config('app.url'), '/').'/p/slack/account';
         }
     }
 }

@@ -20,7 +20,8 @@
         "namespace": "Inventoros\\Plugins\\Slack",
         "table_prefix": "plg_slack_",
         "permission_prefix": "slack.",
-        "route_prefix": "slack",
+        "route_name_prefix": "plg.slack.",
+        "uri_prefix": "p/slack",
         "depends": [],
         "integrates_with": [],
         "kit_version": null

@@ -26,40 +26,40 @@ final class PagesAndSettingsTest extends TestCase
 
     public function test_pages_need_the_plugin_permissions(): void
     {
-        foreach (['/slack', '/slack/rules', '/slack/log', '/slack/account'] as $uri) {
+        foreach (['/p/slack', '/p/slack/rules', '/p/slack/log', '/p/slack/account'] as $uri) {
             $this->get($uri)->assertRedirect();
         }
 
-        foreach (['/slack', '/slack/rules', '/slack/log'] as $uri) {
+        foreach (['/p/slack', '/p/slack/rules', '/p/slack/log'] as $uri) {
             $this->actingAs($this->member)->get($uri)->assertForbidden();
             $this->actingAs($this->admin)->get($uri)->assertOk();
         }
 
         $this->grantToMembers(Permissions::VIEW_LOG);
-        $this->actingAs($this->member)->get('/slack/log')->assertOk();
-        $this->actingAs($this->member)->get('/slack')->assertForbidden();
+        $this->actingAs($this->member)->get('/p/slack/log')->assertOk();
+        $this->actingAs($this->member)->get('/p/slack')->assertForbidden();
 
         $this->grantToMembers(Permissions::MANAGE);
-        $this->actingAs($this->member)->get('/slack')->assertOk();
-        $this->actingAs($this->member)->get('/slack/rules')->assertOk();
+        $this->actingAs($this->member)->get('/p/slack')->assertOk();
+        $this->actingAs($this->member)->get('/p/slack/rules')->assertOk();
     }
 
     public function test_every_signed_in_user_can_open_their_own_account_page(): void
     {
-        $this->actingAs($this->member)->get('/slack/account')->assertOk();
+        $this->actingAs($this->member)->get('/p/slack/account')->assertOk();
     }
 
     public function test_writes_need_slack_manage(): void
     {
         $channel = $this->webhookChannel();
 
-        $this->actingAs($this->member)->post('/slack/actions/channels', ['name' => 'X', 'kind' => 'webhook', 'webhook_url' => self::WEBHOOK])->assertForbidden();
-        $this->actingAs($this->member)->post("/slack/actions/channels/{$channel->id}/test")->assertForbidden();
-        $this->actingAs($this->member)->delete("/slack/actions/channels/{$channel->id}")->assertForbidden();
-        $this->actingAs($this->member)->post('/slack/actions/connections', ['name' => 'X', 'bot_token' => self::BOT_TOKEN])->assertForbidden();
+        $this->actingAs($this->member)->post('/p/slack/actions/channels', ['name' => 'X', 'kind' => 'webhook', 'webhook_url' => self::WEBHOOK])->assertForbidden();
+        $this->actingAs($this->member)->post("/p/slack/actions/channels/{$channel->id}/test")->assertForbidden();
+        $this->actingAs($this->member)->delete("/p/slack/actions/channels/{$channel->id}")->assertForbidden();
+        $this->actingAs($this->member)->post('/p/slack/actions/connections', ['name' => 'X', 'bot_token' => self::BOT_TOKEN])->assertForbidden();
 
         $this->grantToMembers(Permissions::VIEW_LOG);
-        $this->actingAs($this->member)->post('/slack/actions/deliveries/resend-dead')->assertForbidden();
+        $this->actingAs($this->member)->post('/p/slack/actions/deliveries/resend-dead')->assertForbidden();
 
         $this->assertSame(1, Channel::count());
     }
@@ -69,7 +69,7 @@ final class PagesAndSettingsTest extends TestCase
         $this->botChannel($this->botConnection());
         $this->webhookChannel();
 
-        $html = $this->actingAs($this->admin)->get('/slack')->assertOk()->getContent();
+        $html = $this->actingAs($this->admin)->get('/p/slack')->assertOk()->getContent();
 
         $this->assertStringNotContainsString(self::BOT_TOKEN, $html);
         $this->assertStringNotContainsString(self::SIGNING_SECRET, $html);
@@ -77,7 +77,7 @@ final class PagesAndSettingsTest extends TestCase
         $this->assertStringContainsString('xoxb-****mnop', $html);
         $this->assertStringContainsString('hooks.slack.com/services/T0001/B0001/****uvwx', str_replace('\/', '/', $html));
 
-        foreach (['/slack/rules', '/slack/log', '/slack/account'] as $uri) {
+        foreach (['/p/slack/rules', '/p/slack/log', '/p/slack/account'] as $uri) {
             $page = $this->actingAs($this->admin)->get($uri)->getContent();
             $this->assertStringNotContainsString(self::BOT_TOKEN, $page);
             $this->assertStringNotContainsString(self::SIGNING_SECRET, $page);
@@ -107,12 +107,12 @@ final class PagesAndSettingsTest extends TestCase
             'https://hooks.slack.com/api/other',
         ] as $url) {
             $this->actingAs($this->admin)
-                ->post('/slack/actions/channels', ['name' => 'X', 'kind' => 'webhook', 'webhook_url' => $url])
+                ->post('/p/slack/actions/channels', ['name' => 'X', 'kind' => 'webhook', 'webhook_url' => $url])
                 ->assertSessionHasErrors('webhook_url');
         }
 
         $this->actingAs($this->admin)
-            ->post('/slack/actions/channels', ['name' => 'Ops', 'kind' => 'webhook', 'webhook_url' => self::WEBHOOK])
+            ->post('/p/slack/actions/channels', ['name' => 'Ops', 'kind' => 'webhook', 'webhook_url' => self::WEBHOOK])
             ->assertSessionHasNoErrors();
 
         $this->assertSame(self::WEBHOOK, Channel::sole()->webhook_url);
@@ -122,7 +122,7 @@ final class PagesAndSettingsTest extends TestCase
     {
         $this->fakeSlackOk();
 
-        $this->actingAs($this->admin)->post('/slack/actions/connections', [
+        $this->actingAs($this->admin)->post('/p/slack/actions/connections', [
             'name' => 'Acme', 'bot_token' => self::BOT_TOKEN, 'signing_secret' => self::SIGNING_SECRET, 'interactive' => true,
         ])->assertSessionHasNoErrors();
 
@@ -139,7 +139,7 @@ final class PagesAndSettingsTest extends TestCase
         $this->fakeSlackOk();
         $connection = $this->botConnection();
 
-        $this->actingAs($this->admin)->put("/slack/actions/connections/{$connection->id}", ['name' => 'Renamed', 'bot_token' => '', 'signing_secret' => '', 'interactive' => true])
+        $this->actingAs($this->admin)->put("/p/slack/actions/connections/{$connection->id}", ['name' => 'Renamed', 'bot_token' => '', 'signing_secret' => '', 'interactive' => true])
             ->assertSessionHasNoErrors();
 
         $connection->refresh();
@@ -150,7 +150,7 @@ final class PagesAndSettingsTest extends TestCase
 
     public function test_interactive_buttons_need_a_signing_secret(): void
     {
-        $this->actingAs($this->admin)->post('/slack/actions/connections', ['name' => 'Acme', 'bot_token' => self::BOT_TOKEN, 'interactive' => true])
+        $this->actingAs($this->admin)->post('/p/slack/actions/connections', ['name' => 'Acme', 'bot_token' => self::BOT_TOKEN, 'interactive' => true])
             ->assertSessionHasErrors('signing_secret');
     }
 
@@ -159,7 +159,7 @@ final class PagesAndSettingsTest extends TestCase
         $this->fakeSlackOk();
         $channel = $this->webhookChannel();
 
-        $this->actingAs($this->admin)->post("/slack/actions/channels/{$channel->id}/test")->assertSessionHas('success');
+        $this->actingAs($this->admin)->post("/p/slack/actions/channels/{$channel->id}/test")->assertSessionHas('success');
 
         $delivery = Delivery::sole();
         $this->assertSame(Delivery::KIND_TEST, $delivery->kind);
@@ -172,7 +172,7 @@ final class PagesAndSettingsTest extends TestCase
         $channel = $this->webhookChannel();
         $warehouse = Warehouse::create(['organization_id' => $this->organization->id, 'name' => 'Main', 'code' => 'MAIN']);
 
-        $this->actingAs($this->admin)->post('/slack/actions/rules', [
+        $this->actingAs($this->admin)->post('/p/slack/actions/rules', [
             'name' => 'Big adjustments', 'channel_id' => $channel->id, 'events' => [E::STOCK_ADJUSTED],
             'filters' => ['warehouse_ids' => [$warehouse->id], 'min_quantity' => 50, 'min_value' => '250.00'],
             'quiet_start' => '22:00', 'quiet_end' => '07:00', 'timezone' => 'Europe/London', 'digest' => 'off',
@@ -184,9 +184,9 @@ final class PagesAndSettingsTest extends TestCase
         $this->assertSame(50, $rule->filters['min_quantity']);
         $this->assertSame('Europe/London', $rule->timezone);
 
-        $this->actingAs($this->admin)->post('/slack/actions/rules', ['name' => 'Bad', 'channel_id' => $channel->id, 'events' => ['stock.exploded'], 'digest' => 'off'])
+        $this->actingAs($this->admin)->post('/p/slack/actions/rules', ['name' => 'Bad', 'channel_id' => $channel->id, 'events' => ['stock.exploded'], 'digest' => 'off'])
             ->assertSessionHasErrors('events.0');
-        $this->actingAs($this->admin)->post('/slack/actions/rules', ['name' => 'Bad', 'channel_id' => $channel->id, 'events' => [E::STOCK_LOW], 'digest' => 'off', 'quiet_start' => '22:00'])
+        $this->actingAs($this->admin)->post('/p/slack/actions/rules', ['name' => 'Bad', 'channel_id' => $channel->id, 'events' => [E::STOCK_LOW], 'digest' => 'off', 'quiet_start' => '22:00'])
             ->assertSessionHasErrors('quiet_end');
     }
 
@@ -202,27 +202,27 @@ final class PagesAndSettingsTest extends TestCase
         ]);
         $mine = $this->webhookChannel();
 
-        foreach (['/slack', '/slack/rules', '/slack/log'] as $uri) {
+        foreach (['/p/slack', '/p/slack/rules', '/p/slack/log'] as $uri) {
             $page = $this->actingAs($this->admin)->get($uri)->getContent();
             foreach (['Globex secret channel', 'Globex rule', 'Globex app', 'Globex delivery', 'Globex WH'] as $name) {
                 $this->assertStringNotContainsString($name, $page);
             }
         }
 
-        $this->actingAs($this->admin)->put("/slack/actions/channels/{$theirChannel->id}", ['name' => 'Mine', 'kind' => 'webhook'])->assertNotFound();
-        $this->actingAs($this->admin)->delete("/slack/actions/rules/{$theirRule->id}")->assertNotFound();
-        $this->actingAs($this->admin)->delete("/slack/actions/connections/{$theirConnection->id}")->assertNotFound();
-        $this->actingAs($this->admin)->post("/slack/actions/channels/{$theirChannel->id}/test")->assertNotFound();
-        $this->actingAs($this->admin)->post("/slack/actions/deliveries/{$theirDelivery->id}/resend")->assertNotFound();
+        $this->actingAs($this->admin)->put("/p/slack/actions/channels/{$theirChannel->id}", ['name' => 'Mine', 'kind' => 'webhook'])->assertNotFound();
+        $this->actingAs($this->admin)->delete("/p/slack/actions/rules/{$theirRule->id}")->assertNotFound();
+        $this->actingAs($this->admin)->delete("/p/slack/actions/connections/{$theirConnection->id}")->assertNotFound();
+        $this->actingAs($this->admin)->post("/p/slack/actions/channels/{$theirChannel->id}/test")->assertNotFound();
+        $this->actingAs($this->admin)->post("/p/slack/actions/deliveries/{$theirDelivery->id}/resend")->assertNotFound();
 
         // A rule cannot point at their channel or filter on their warehouse.
-        $this->actingAs($this->admin)->post('/slack/actions/rules', ['name' => 'X', 'channel_id' => $theirChannel->id, 'events' => [E::STOCK_LOW], 'digest' => 'off'])
+        $this->actingAs($this->admin)->post('/p/slack/actions/rules', ['name' => 'X', 'channel_id' => $theirChannel->id, 'events' => [E::STOCK_LOW], 'digest' => 'off'])
             ->assertSessionHasErrors('channel_id');
-        $this->actingAs($this->admin)->post('/slack/actions/rules', [
+        $this->actingAs($this->admin)->post('/p/slack/actions/rules', [
             'name' => 'X', 'channel_id' => $mine->id, 'events' => [E::STOCK_WAREHOUSE_LOW], 'digest' => 'off', 'filters' => ['warehouse_ids' => [$theirWarehouse->id]],
         ])->assertSessionHasErrors('filters.warehouse_ids');
         // A bot channel cannot use their connection.
-        $this->actingAs($this->admin)->post('/slack/actions/channels', ['name' => 'X', 'kind' => 'bot', 'connection_id' => $theirConnection->id, 'slack_channel' => 'C1'])
+        $this->actingAs($this->admin)->post('/p/slack/actions/channels', ['name' => 'X', 'kind' => 'bot', 'connection_id' => $theirConnection->id, 'slack_channel' => 'C1'])
             ->assertSessionHasErrors('connection_id');
 
         $this->assertSame('Globex secret channel', $theirChannel->fresh()->name);
@@ -239,12 +239,12 @@ final class PagesAndSettingsTest extends TestCase
             'organization_id' => $this->organization->id, 'channel_id' => $channel->id, 'kind' => 'test', 'status' => Delivery::DEAD, 'attempts' => 6,
         ]));
 
-        $this->actingAs($this->admin)->post("/slack/actions/deliveries/{$dead[0]->id}/resend")->assertSessionHas('success');
+        $this->actingAs($this->admin)->post("/p/slack/actions/deliveries/{$dead[0]->id}/resend")->assertSessionHas('success');
         $this->assertSame(Delivery::SENT, $dead[0]->fresh()->status);
 
-        $this->actingAs($this->admin)->post("/slack/actions/deliveries/{$dead[0]->id}/resend")->assertSessionHas('error');
+        $this->actingAs($this->admin)->post("/p/slack/actions/deliveries/{$dead[0]->id}/resend")->assertSessionHas('error');
 
-        $this->actingAs($this->admin)->post('/slack/actions/deliveries/resend-dead')->assertSessionHas('success');
+        $this->actingAs($this->admin)->post('/p/slack/actions/deliveries/resend-dead')->assertSessionHas('success');
         $this->assertSame(0, Delivery::where('status', Delivery::DEAD)->count());
         $this->assertCount(3, $this->slackPosts());
     }

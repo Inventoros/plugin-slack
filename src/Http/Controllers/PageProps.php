@@ -15,6 +15,7 @@ use Inventoros\Plugins\Slack\Models\Rule;
 use Inventoros\Plugins\Slack\Models\UserLink;
 use Inventoros\Plugins\Slack\Notify\EventCatalog;
 use Inventoros\Plugins\Slack\Slack\WebhookUrl;
+use Inventoros\Plugins\Slack\SlackPlugin;
 use Inventoros\Plugins\Slack\Support\CoreSupport;
 use Inventoros\Plugins\Slack\Support\Permissions;
 
@@ -186,7 +187,7 @@ final class PageProps
             'has_bot_token' => $token !== null,
             'bot_token_mask' => $token !== null ? substr($token, 0, 5).'****'.substr($token, -4) : null,
             'has_signing_secret' => $c->signingSecret() !== null,
-            'interaction_url' => route('slack.interactions', $c->id),
+            'interaction_url' => route('plg.slack.webhooks.interactions', $c->id),
         ];
     }
 
@@ -226,11 +227,11 @@ final class PageProps
     private static function urls(): array
     {
         return [
-            'settings' => route('slack.settings'),
-            'rules' => route('slack.rules'),
-            'log' => route('slack.log'),
-            'account' => route('slack.account'),
-            'actions' => url('slack/actions'),
+            'settings' => route('plg.slack.settings'),
+            'rules' => route('plg.slack.rules'),
+            'log' => route('plg.slack.log'),
+            'account' => route('plg.slack.account'),
+            'actions' => url(SlackPlugin::URI.'/actions'),
         ];
     }
 }

@@ -138,7 +138,7 @@ final class InteractionTest extends TestCase
         $this->assertSame(PurchaseOrder::APPROVAL_PENDING, $po->fresh()->approval_status);
         $reply = $this->responses()[0];
         $this->assertSame('ephemeral', $reply['response_type']);
-        $this->assertStringContainsString('/slack/account', $reply['text']);
+        $this->assertStringContainsString('/p/slack/account', $reply['text']);
     }
 
     public function test_the_linked_users_own_permissions_apply(): void
@@ -252,7 +252,7 @@ final class InteractionTest extends TestCase
     public function test_linking_is_confirmed_by_the_slack_member_in_a_direct_message(): void
     {
         $this->actingAs($this->member)
-            ->post('/slack/actions/links', ['connection_id' => $this->connection->id, 'member' => 'U0MEMBER'])
+            ->post('/p/slack/actions/links', ['connection_id' => $this->connection->id, 'member' => 'U0MEMBER'])
             ->assertSessionHas('success');
 
         $dm = collect(Http::recorded())->map(fn ($pair) => $pair[0])->first(fn (Request $r) => str_contains($r->url(), 'chat.postMessage'));
@@ -291,10 +291,10 @@ final class InteractionTest extends TestCase
         $this->link($this->admin, 'U0ADMIN');
         $adminLink = UserLink::sole();
 
-        $this->actingAs($this->member)->delete("/slack/actions/links/{$adminLink->id}")->assertForbidden();
+        $this->actingAs($this->member)->delete("/p/slack/actions/links/{$adminLink->id}")->assertForbidden();
         $this->assertNotNull($adminLink->fresh());
 
-        $this->actingAs($this->admin)->delete("/slack/actions/links/{$adminLink->id}")->assertSessionHas('success');
+        $this->actingAs($this->admin)->delete("/p/slack/actions/links/{$adminLink->id}")->assertSessionHas('success');
         $this->assertNull($adminLink->fresh());
     }
 }
