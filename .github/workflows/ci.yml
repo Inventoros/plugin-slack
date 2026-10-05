@@ -105,16 +105,6 @@ jobs:
           ref: ${{ env.INVENTOROS_REF }}
           path: core
 
-      - name: Check out the plugin into plugins/
-        uses: actions/checkout@v4
-        with:
-          path: core/plugins/${{ env.PLUGIN_SLUG }}
-
-      - uses: actions/download-artifact@v4
-        with:
-          name: dist
-          path: core/plugins/${{ env.PLUGIN_SLUG }}/dist
-
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
         with:
@@ -140,6 +130,21 @@ jobs:
           cp .env.example .env
           php artisan key:generate
 
+      # The plugin goes into plugins/ only after composer install: the core's
+      # "Plugins\\" => plugins/ PSR-4 rule would otherwise scan the plugin's
+      # classes and warn that each one "does not comply with psr-4 autoloading
+      # standard" (harmless: the plugin loads them with its own autoloader,
+      # bootstrap.php).
+      - name: Check out the plugin into plugins/
+        uses: actions/checkout@v4
+        with:
+          path: core/plugins/${{ env.PLUGIN_SLUG }}
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: core/plugins/${{ env.PLUGIN_SLUG }}/dist
+
       - name: Run the plugin's tests inside Inventoros
         working-directory: core
         run: vendor/bin/phpunit --colors=always -c plugins/${{ env.PLUGIN_SLUG }}/${{ matrix.config }}
@@ -161,16 +166,6 @@ jobs:
           ref: ${{ env.INVENTOROS_REF }}
           path: core
 
-      - name: Check out the plugin into plugins/
-        uses: actions/checkout@v4
-        with:
-          path: core/plugins/${{ env.PLUGIN_SLUG }}
-
-      - uses: actions/download-artifact@v4
-        with:
-          name: dist
-          path: core/plugins/${{ env.PLUGIN_SLUG }}/dist
-
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
         with:
@@ -182,12 +177,31 @@ jobs:
         with:
           node-version: '22'
 
-      - name: Install, build and seed Inventoros with the plugin active
+      - name: Install and build Inventoros
         working-directory: core
         run: |
           composer install --no-interaction --prefer-dist
           npm ci
           npm run build
+
+      # The plugin goes into plugins/ only after composer install: the core's
+      # "Plugins\\" => plugins/ PSR-4 rule would otherwise scan the plugin's
+      # classes and warn that each one "does not comply with psr-4 autoloading
+      # standard" (harmless: the plugin loads them with its own autoloader,
+      # bootstrap.php).
+      - name: Check out the plugin into plugins/
+        uses: actions/checkout@v4
+        with:
+          path: core/plugins/${{ env.PLUGIN_SLUG }}
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: core/plugins/${{ env.PLUGIN_SLUG }}/dist
+
+      - name: Seed Inventoros with the plugin active
+        working-directory: core
+        run: |
           cp .env.example .env
           sed -i 's|^APP_URL=.*|APP_URL=http://127.0.0.1:8000|' .env
           php artisan key:generate
