@@ -77,6 +77,8 @@ Every signed-in user can link their own Slack account. Approving from Slack need
 - Inventoros 2.0.0 or newer, PHP 8.4 or newer.
 - Approval requests and decisions for purchase orders, stock adjustments and transfers, and finished imports, use the `approval_requested`, `approval_decided` and `import_finished` hooks added in [Inventoros#252](https://github.com/Inventoros/Inventoros/pull/252). On older cores the plugin installs and runs; those rules wait for the update and the pages say so. Sales order approvals and every other event work on all 2.0 cores.
 - The [Notify layer](docs/NOTIFY.md) (rules, digests, quiet hours, delivery log, retries) is shared by design with the Microsoft Teams plugin.
+- Routes follow the plugin route namespace: names `plg.slack.*`, pages and actions under `/p/slack/` (settings at `/p/slack`, rules at `/p/slack/rules`, the delivery log at `/p/slack/log`, your account link at `/p/slack/account`). Version 1.0.0 used `/slack/...`; buttons in Slack messages sent before the upgrade still point there, so open the page from the sidebar instead. The interactivity Request URL, `/webhooks/plugins/slack/interactions/{connection}`, is unchanged.
+- The sidebar items are translated on cores that translate plugin menu items (`label_key`), and the pages ship all 14 languages in the browser bundle.
 
 ## FAQ
 
