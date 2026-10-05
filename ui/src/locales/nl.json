@@ -1,0 +1,211 @@
+{
+    "nav": {
+        "channels": "Kanalen",
+        "rules": "Regels",
+        "log": "Verzendlogboek",
+        "account": "Mijn Slack-account"
+    },
+    "common": {
+        "add": "Toevoegen",
+        "edit": "Bewerken",
+        "delete": "Verwijderen",
+        "save": "Opslaan",
+        "saving": "Opslaan...",
+        "cancel": "Annuleren",
+        "active": "Actief",
+        "inactive": "Uit",
+        "never": "Nooit",
+        "none": "Geen",
+        "confirmDelete": "{name} verwijderen? Dit kan niet ongedaan worden gemaakt.",
+        "optional": "Optioneel",
+        "turnOn": "Inschakelen",
+        "turnOff": "Uitschakelen",
+        "keepBlank": "Laat leeg om de opgeslagen waarde te behouden."
+    },
+    "limited": {
+        "title": "Voor sommige gebeurtenissen is een nieuwere Inventoros nodig",
+        "body": "Deze Inventoros meldt {events} nog niet. Regels hiervoor blijven bewaard en werken na de update."
+    },
+    "settings": {
+        "title": "Slack",
+        "description": "Stuur Inventoros-gebeurtenissen naar Slack-kanalen. Voeg een kanaal toe en kies op het tabblad Regels wat het ontvangt.",
+        "connections": "Slack-apps",
+        "connectionsHelp": "Een Slack-app met een bottoken plaatst berichten in elk kanaal waarvoor de app is uitgenodigd en kan knoppen voor goedkeuren en afwijzen tonen. Kanalen met een inkomende webhook hebben er geen nodig.",
+        "addConnection": "Slack-app toevoegen",
+        "editConnection": "Slack-app bewerken",
+        "noConnections": "Nog geen Slack-app. Je hebt er alleen een nodig voor botkanalen of goedkeuringsknoppen.",
+        "name": "Naam",
+        "workspace": "Workspace",
+        "botToken": "Bottoken",
+        "botTokenHelp": "Begint met xoxb-. Vereist de scope chat:write.",
+        "signingSecret": "Signing secret",
+        "signingSecretHelp": "Te vinden onder Basic Information in je Slack-app. Nodig voor knoppen voor goedkeuren en afwijzen.",
+        "interactive": "Goedkeuren en afwijzen vanuit Slack",
+        "interactiveHelp": "Toont knoppen voor goedkeuren en afwijzen bij goedkeuringsverzoeken. Gebruikers moeten eerst hun Slack-account koppelen, en hun eigen Inventoros-rechten zijn van toepassing.",
+        "interactionUrl": "Request URL voor interactiviteit",
+        "interactionUrlHelp": "Plak deze bij Interactivity and Shortcuts in je Slack-app.",
+        "verified": "Geverifieerd",
+        "notVerified": "Niet geverifieerd",
+        "verify": "Token controleren",
+        "stored": "Opgeslagen",
+        "missing": "Ontbreekt",
+        "channels": "Kanalen",
+        "channelsHelp": "Waar berichten naartoe gaan. Elk kanaal heeft een eigen verzendlimiet en status.",
+        "addChannel": "Kanaal toevoegen",
+        "editChannel": "Kanaal bewerken",
+        "noChannels": "Nog geen kanaal. Voeg een inkomende webhook of een botkanaal toe.",
+        "kind": "Type",
+        "kindWebhook": "Inkomende webhook",
+        "kindBot": "Botkanaal",
+        "webhookUrl": "URL van inkomende webhook",
+        "webhookUrlHelp": "https://hooks.slack.com/services/... uit Incoming Webhooks in je Slack-app.",
+        "connection": "Slack-app",
+        "connectionWebhookHelp": "Optioneel: de app die deze webhook heeft aangemaakt, om knoppen voor goedkeuren en afwijzen te tonen.",
+        "slackChannel": "Slack-kanaal",
+        "slackChannelHelp": "Kanaal-ID (C0123ABC) of naam. Nodig de app eerst uit in het kanaal.",
+        "rate": "Berichten per minuut",
+        "rateHelp": "Extra berichten wachten op het volgende vrije moment. Slack staat ongeveer een bericht per seconde per kanaal toe.",
+        "target": "Bestemming",
+        "health": "Status",
+        "healthy": "In orde",
+        "failing": "{count} keer achter elkaar mislukt",
+        "unused": "Nog niet gebruikt",
+        "lastSuccess": "Laatst verzonden {when}",
+        "sendTest": "Test verzenden",
+        "rulesCount": "Regels"
+    },
+    "rules": {
+        "title": "Regels",
+        "description": "Elke regel stuurt de gekozen gebeurtenissen gefilterd naar een kanaal, direct of als samenvatting.",
+        "add": "Regel toevoegen",
+        "edit": "Regel bewerken",
+        "empty": "Nog geen regels. Voeg eerst een kanaal toe en daarna een regel.",
+        "name": "Naam",
+        "channel": "Kanaal",
+        "events": "Gebeurtenissen",
+        "filters": "Filters",
+        "filtersHelp": "Filters gelden voor gebeurtenissen die die informatie bevatten; andere gebeurtenissen in de regel worden niet gefilterd.",
+        "warehouses": "Magazijnen",
+        "categories": "Categorieën",
+        "anyWarehouse": "Elk magazijn",
+        "anyCategory": "Elke categorie",
+        "minQuantity": "Minimale hoeveelheid",
+        "minQuantityHelp": "Betrokken eenheden, bijvoorbeeld de omvang van een voorraadcorrectie.",
+        "minValue": "Minimale waarde",
+        "minValueHelp": "Betrokken bedrag, bijvoorbeeld een ordertotaal of de waarde van een correctie.",
+        "delivery": "Bezorging",
+        "digest": "Verzenden",
+        "digestOff": "Elke gebeurtenis direct",
+        "digestHourly": "Samenvatting per uur",
+        "digestDaily": "Dagelijkse samenvatting",
+        "digestHour": "Dagelijkse samenvatting om",
+        "quietHours": "Stille uren",
+        "quietHelp": "Gebeurtenissen tijdens stille uren worden vastgehouden en samen verzonden wanneer die voorbij zijn.",
+        "quietFrom": "Van",
+        "quietTo": "Tot",
+        "timezone": "Tijdzone",
+        "schedule": "Planning",
+        "immediate": "Direct",
+        "dailyAt": "Dagelijks om {hour}",
+        "quietSummary": "stil van {from} tot {to}",
+        "noFilters": "Geen filters"
+    },
+    "groups": {
+        "stock": "Voorraad",
+        "orders": "Orders",
+        "purchasing": "Inkoop",
+        "approvals": "Goedkeuringen",
+        "returns": "Retouren",
+        "shipping": "Verzending",
+        "imports": "Importen"
+    },
+    "events": {
+        "stock": {
+            "low": "Lage voorraad",
+            "warehouse_low": "Lage voorraad in een magazijn",
+            "variant_low": "Lage voorraad (variant)",
+            "out": "Niet op voorraad",
+            "adjusted": "Voorraad gecorrigeerd"
+        },
+        "order": {
+            "created": "Order aangemaakt",
+            "approved": "Order goedgekeurd",
+            "shipped": "Order verzonden",
+            "cancelled": "Order geannuleerd"
+        },
+        "purchase_order": {
+            "sent": "Inkooporder verzonden",
+            "received": "Inkooporder ontvangen"
+        },
+        "approval": {
+            "requested": "Goedkeuring aangevraagd",
+            "decided": "Goedkeuring beoordeeld"
+        },
+        "return": {
+            "requested": "Retour aangevraagd"
+        },
+        "shipment": {
+            "delivered": "Zending bezorgd"
+        },
+        "import": {
+            "finished": "Import voltooid"
+        }
+    },
+    "log": {
+        "title": "Verzendlogboek",
+        "description": "Elk bericht dat naar Slack is verzonden, voor een samenvatting is vastgehouden, opnieuw is geprobeerd of is mislukt. Mislukte berichten kunnen opnieuw worden verzonden.",
+        "all": "Alle",
+        "allChannels": "Alle kanalen",
+        "when": "Wanneer",
+        "message": "Bericht",
+        "channel": "Kanaal",
+        "rule": "Regel",
+        "status": "Status",
+        "attempts": "Pogingen",
+        "details": "Details",
+        "resend": "Opnieuw verzenden",
+        "resendAll": "Alle mislukte opnieuw verzenden",
+        "empty": "Hier staat nog niets.",
+        "test": "Testbericht",
+        "digestOf": "Samenvatting van {count} gebeurtenissen",
+        "heldUntil": "Vastgehouden tot {when}",
+        "nextAttempt": "Volgende poging {when}",
+        "sentAt": "Verzonden {when}",
+        "previous": "Vorige",
+        "next": "Volgende",
+        "page": "Pagina {current} van {last}"
+    },
+    "status": {
+        "held": "Vastgehouden",
+        "batched": "In een samenvatting",
+        "pending": "In wachtrij",
+        "sending": "Bezig met verzenden",
+        "retrying": "Opnieuw proberen",
+        "sent": "Verzonden",
+        "dead": "Mislukt"
+    },
+    "account": {
+        "title": "Mijn Slack-account",
+        "description": "Koppel je Slack-account aan je Inventoros-gebruiker om verzoeken vanuit Slack goed te keuren of af te wijzen. Daar gelden je eigen Inventoros-rechten.",
+        "linked": "Gekoppelde accounts",
+        "none": "Je Slack-account is nog niet gekoppeld.",
+        "unlink": "Ontkoppelen",
+        "link": "Een Slack-account koppelen",
+        "app": "Slack-app",
+        "member": "Je Slack-lid-ID",
+        "memberHelp": "In Slack: je profiel, het menu met drie puntjes, Lid-ID kopiëren. Het begint met U.",
+        "send": "Stuur me een bevestiging in Slack",
+        "how": "We sturen je een direct bericht in Slack. De koppeling wordt pas gemaakt als je daar bevestigt, zodat niemand het account van iemand anders kan koppelen.",
+        "noApps": "Er is in je organisatie nog geen Slack-app die goedkeuringen vanuit Slack accepteert. Vraag een beheerder om dit in te schakelen."
+    },
+    "permissions": {
+        "manage": {
+            "label": "Slack beheren",
+            "description": "Slack koppelen, kanalen en routeringsregels kiezen, testberichten verzenden en mislukte verzendingen opnieuw versturen"
+        },
+        "view_log": {
+            "label": "Het Slack-verzendlogboek bekijken",
+            "description": "Bekijken welke meldingen naar Slack zijn verzonden en waarom verzendingen zijn mislukt"
+        }
+    }
+}

@@ -1,0 +1,211 @@
+{
+    "nav": {
+        "channels": "チャンネル",
+        "rules": "ルール",
+        "log": "配信ログ",
+        "account": "自分の Slack アカウント"
+    },
+    "common": {
+        "add": "追加",
+        "edit": "編集",
+        "delete": "削除",
+        "save": "保存",
+        "saving": "保存中...",
+        "cancel": "キャンセル",
+        "active": "有効",
+        "inactive": "オフ",
+        "never": "なし",
+        "none": "なし",
+        "confirmDelete": "{name} を削除しますか？この操作は元に戻せません。",
+        "optional": "任意",
+        "turnOn": "オンにする",
+        "turnOff": "オフにする",
+        "keepBlank": "保存済みの値を維持する場合は空欄のままにしてください。"
+    },
+    "limited": {
+        "title": "一部のイベントには新しいバージョンの Inventoros が必要です",
+        "body": "この Inventoros はまだ {events} を通知しません。これらのルールは保持され、アップデート後に動作を開始します。"
+    },
+    "settings": {
+        "title": "Slack",
+        "description": "Inventoros のイベントを Slack チャンネルに送信します。チャンネルを追加してから、ルールタブで受信する内容を選択してください。",
+        "connections": "Slack アプリ",
+        "connectionsHelp": "ボットトークンを持つ Slack アプリは、招待されたすべてのチャンネルに投稿でき、承認・却下ボタンを表示できます。Incoming Webhook チャンネルにはアプリは不要です。",
+        "addConnection": "Slack アプリを追加",
+        "editConnection": "Slack アプリを編集",
+        "noConnections": "Slack アプリはまだありません。ボットチャンネルまたは承認ボタンを使う場合のみ必要です。",
+        "name": "名前",
+        "workspace": "ワークスペース",
+        "botToken": "ボットトークン",
+        "botTokenHelp": "xoxb- で始まります。chat:write スコープが必要です。",
+        "signingSecret": "署名シークレット",
+        "signingSecretHelp": "Slack アプリの Basic Information から取得します。承認・却下ボタンに必要です。",
+        "interactive": "Slack から承認・却下",
+        "interactiveHelp": "承認リクエストに承認・却下ボタンを表示します。ユーザーは先に Slack アカウントを連携する必要があり、各自の Inventoros 権限が適用されます。",
+        "interactionUrl": "Interactivity リクエスト URL",
+        "interactionUrlHelp": "Slack アプリの Interactivity and Shortcuts に貼り付けてください。",
+        "verified": "確認済み",
+        "notVerified": "未確認",
+        "verify": "トークンを確認",
+        "stored": "保存済み",
+        "missing": "未設定",
+        "channels": "チャンネル",
+        "channelsHelp": "メッセージの送信先です。チャンネルごとに送信レート制限と状態があります。",
+        "addChannel": "チャンネルを追加",
+        "editChannel": "チャンネルを編集",
+        "noChannels": "チャンネルはまだありません。Incoming Webhook またはボットチャンネルを追加してください。",
+        "kind": "種類",
+        "kindWebhook": "Incoming Webhook",
+        "kindBot": "ボットチャンネル",
+        "webhookUrl": "Incoming Webhook URL",
+        "webhookUrlHelp": "Slack アプリの Incoming Webhooks にある https://hooks.slack.com/services/... です。",
+        "connection": "Slack アプリ",
+        "connectionWebhookHelp": "任意: 承認・却下ボタンを表示するための、この Webhook を作成したアプリ。",
+        "slackChannel": "Slack チャンネル",
+        "slackChannelHelp": "チャンネル ID (C0123ABC) または名前。先にアプリをチャンネルに招待してください。",
+        "rate": "1 分あたりのメッセージ数",
+        "rateHelp": "超過したメッセージは次の空き枠まで待機します。Slack ではチャンネルごとに 1 秒あたり約 1 件まで送信できます。",
+        "target": "送信先",
+        "health": "状態",
+        "healthy": "正常",
+        "failing": "{count} 回連続で失敗",
+        "unused": "未使用",
+        "lastSuccess": "最終送信 {when}",
+        "sendTest": "テスト送信",
+        "rulesCount": "ルール"
+    },
+    "rules": {
+        "title": "ルール",
+        "description": "各ルールは、選択したイベントをフィルターした上で 1 つのチャンネルに即時またはダイジェストで送信します。",
+        "add": "ルールを追加",
+        "edit": "ルールを編集",
+        "empty": "ルールはまだありません。先にチャンネルを追加してから、ルールを追加してください。",
+        "name": "名前",
+        "channel": "チャンネル",
+        "events": "イベント",
+        "filters": "フィルター",
+        "filtersHelp": "フィルターはその情報を含むイベントに適用されます。ルール内のその他のイベントはフィルターされません。",
+        "warehouses": "倉庫",
+        "categories": "カテゴリ",
+        "anyWarehouse": "すべての倉庫",
+        "anyCategory": "すべてのカテゴリ",
+        "minQuantity": "最小数量",
+        "minQuantityHelp": "対象となる数量。例: 在庫調整の数量。",
+        "minValue": "最小金額",
+        "minValueHelp": "対象となる金額。例: 注文合計や調整額。",
+        "delivery": "配信",
+        "digest": "送信",
+        "digestOff": "イベントごとに即時",
+        "digestHourly": "1 時間ごとのダイジェスト",
+        "digestDaily": "日次ダイジェスト",
+        "digestHour": "日次ダイジェストの送信時刻",
+        "quietHours": "通知停止時間",
+        "quietHelp": "通知停止時間中のイベントは保留され、終了時にまとめて送信されます。",
+        "quietFrom": "開始",
+        "quietTo": "終了",
+        "timezone": "タイムゾーン",
+        "schedule": "スケジュール",
+        "immediate": "即時",
+        "dailyAt": "毎日 {hour}",
+        "quietSummary": "{from} から {to} まで通知停止",
+        "noFilters": "フィルターなし"
+    },
+    "groups": {
+        "stock": "在庫",
+        "orders": "注文",
+        "purchasing": "購買",
+        "approvals": "承認",
+        "returns": "返品",
+        "shipping": "配送",
+        "imports": "インポート"
+    },
+    "events": {
+        "stock": {
+            "low": "在庫僅少",
+            "warehouse_low": "倉庫の在庫僅少",
+            "variant_low": "在庫僅少 (バリエーション)",
+            "out": "在庫切れ",
+            "adjusted": "在庫調整"
+        },
+        "order": {
+            "created": "注文作成",
+            "approved": "注文承認",
+            "shipped": "注文発送",
+            "cancelled": "注文キャンセル"
+        },
+        "purchase_order": {
+            "sent": "発注書送信",
+            "received": "発注書入荷"
+        },
+        "approval": {
+            "requested": "承認リクエスト",
+            "decided": "承認の決定"
+        },
+        "return": {
+            "requested": "返品リクエスト"
+        },
+        "shipment": {
+            "delivered": "配送完了"
+        },
+        "import": {
+            "finished": "インポート完了"
+        }
+    },
+    "log": {
+        "title": "配信ログ",
+        "description": "Slack に送信、ダイジェスト用に保留、再試行、または失敗したすべてのメッセージです。失敗したメッセージは再送信できます。",
+        "all": "すべて",
+        "allChannels": "すべてのチャンネル",
+        "when": "日時",
+        "message": "メッセージ",
+        "channel": "チャンネル",
+        "rule": "ルール",
+        "status": "ステータス",
+        "attempts": "試行回数",
+        "details": "詳細",
+        "resend": "再送信",
+        "resendAll": "失敗分をすべて再送信",
+        "empty": "まだ何もありません。",
+        "test": "テストメッセージ",
+        "digestOf": "{count} 件のイベントのダイジェスト",
+        "heldUntil": "{when} まで保留",
+        "nextAttempt": "次回試行 {when}",
+        "sentAt": "送信 {when}",
+        "previous": "前へ",
+        "next": "次へ",
+        "page": "{current} / {last} ページ"
+    },
+    "status": {
+        "held": "保留中",
+        "batched": "ダイジェスト内",
+        "pending": "待機中",
+        "sending": "送信中",
+        "retrying": "再試行中",
+        "sent": "送信済み",
+        "dead": "失敗"
+    },
+    "account": {
+        "title": "自分の Slack アカウント",
+        "description": "Slack アカウントを Inventoros ユーザーに連携すると、Slack からリクエストを承認・却下できます。その際はご自身の Inventoros 権限が適用されます。",
+        "linked": "連携済みアカウント",
+        "none": "Slack アカウントはまだ連携されていません。",
+        "unlink": "連携を解除",
+        "link": "Slack アカウントを連携",
+        "app": "Slack アプリ",
+        "member": "Slack のメンバー ID",
+        "memberHelp": "Slack でプロフィールを開き、三点メニューから Copy member ID を選択します。U で始まります。",
+        "send": "Slack で確認メッセージを受け取る",
+        "how": "Slack でダイレクトメッセージをお送りします。そこで確認した場合にのみ連携されるため、他人のアカウントを連携することはできません。",
+        "noApps": "組織内に Slack からの承認を受け付ける Slack アプリがまだありません。管理者に有効化を依頼してください。"
+    },
+    "permissions": {
+        "manage": {
+            "label": "Slack の管理",
+            "description": "Slack の接続、チャンネルとルーティングルールの選択、テストメッセージの送信、失敗した配信の再送信"
+        },
+        "view_log": {
+            "label": "Slack 配信ログの表示",
+            "description": "Slack に送信された通知と、失敗した理由を確認"
+        }
+    }
+}

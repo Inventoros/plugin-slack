@@ -1,0 +1,211 @@
+{
+    "nav": {
+        "channels": "Kanäle",
+        "rules": "Regeln",
+        "log": "Zustellprotokoll",
+        "account": "Mein Slack-Konto"
+    },
+    "common": {
+        "add": "Hinzufügen",
+        "edit": "Bearbeiten",
+        "delete": "Löschen",
+        "save": "Speichern",
+        "saving": "Wird gespeichert...",
+        "cancel": "Abbrechen",
+        "active": "Aktiv",
+        "inactive": "Aus",
+        "never": "Nie",
+        "none": "Keine",
+        "confirmDelete": "{name} löschen? Dies kann nicht rückgängig gemacht werden.",
+        "optional": "Optional",
+        "turnOn": "Einschalten",
+        "turnOff": "Ausschalten",
+        "keepBlank": "Leer lassen, um den gespeicherten Wert zu behalten."
+    },
+    "limited": {
+        "title": "Einige Ereignisse erfordern eine neuere Inventoros-Version",
+        "body": "Diese Inventoros-Version meldet {events} noch nicht. Regeln dafür bleiben erhalten und funktionieren nach dem Update."
+    },
+    "settings": {
+        "title": "Slack",
+        "description": "Senden Sie Inventoros-Ereignisse an Slack-Kanäle. Fügen Sie einen Kanal hinzu und legen Sie dann auf dem Tab Regeln fest, was er empfängt.",
+        "connections": "Slack-Apps",
+        "connectionsHelp": "Eine Slack-App mit Bot-Token postet in jeden Kanal, in den sie eingeladen wurde, und kann Schaltflächen zum Genehmigen und Ablehnen anzeigen. Kanäle mit eingehendem Webhook benötigen keine.",
+        "addConnection": "Slack-App hinzufügen",
+        "editConnection": "Slack-App bearbeiten",
+        "noConnections": "Noch keine Slack-App. Sie benötigen eine nur für Bot-Kanäle oder Genehmigungsschaltflächen.",
+        "name": "Name",
+        "workspace": "Workspace",
+        "botToken": "Bot-Token",
+        "botTokenHelp": "Beginnt mit xoxb-. Benötigt den Scope chat:write.",
+        "signingSecret": "Signing Secret",
+        "signingSecretHelp": "Unter Basic Information in Ihrer Slack-App. Erforderlich für die Schaltflächen zum Genehmigen und Ablehnen.",
+        "interactive": "Aus Slack genehmigen und ablehnen",
+        "interactiveHelp": "Zeigt bei Genehmigungsanfragen Schaltflächen zum Genehmigen und Ablehnen an. Benutzer müssen zuerst ihr Slack-Konto verknüpfen, und es gelten ihre eigenen Inventoros-Berechtigungen.",
+        "interactionUrl": "Request URL für Interaktivität",
+        "interactionUrlHelp": "Fügen Sie dies unter Interactivity and Shortcuts in Ihrer Slack-App ein.",
+        "verified": "Verifiziert",
+        "notVerified": "Nicht verifiziert",
+        "verify": "Token prüfen",
+        "stored": "Gespeichert",
+        "missing": "Fehlt",
+        "channels": "Kanäle",
+        "channelsHelp": "Wohin Nachrichten gesendet werden. Jeder Kanal hat sein eigenes Sendelimit und seinen eigenen Zustand.",
+        "addChannel": "Kanal hinzufügen",
+        "editChannel": "Kanal bearbeiten",
+        "noChannels": "Noch kein Kanal. Fügen Sie einen eingehenden Webhook oder einen Bot-Kanal hinzu.",
+        "kind": "Typ",
+        "kindWebhook": "Eingehender Webhook",
+        "kindBot": "Bot-Kanal",
+        "webhookUrl": "URL des eingehenden Webhooks",
+        "webhookUrlHelp": "https://hooks.slack.com/services/... unter Incoming Webhooks in Ihrer Slack-App.",
+        "connection": "Slack-App",
+        "connectionWebhookHelp": "Optional: die App, die diesen Webhook erstellt hat, um Schaltflächen zum Genehmigen und Ablehnen anzuzeigen.",
+        "slackChannel": "Slack-Kanal",
+        "slackChannelHelp": "Kanal-ID (C0123ABC) oder Name. Laden Sie die App zuerst in den Kanal ein.",
+        "rate": "Nachrichten pro Minute",
+        "rateHelp": "Weitere Nachrichten warten auf den nächsten freien Platz. Slack erlaubt etwa eine pro Sekunde und Kanal.",
+        "target": "Ziel",
+        "health": "Zustand",
+        "healthy": "In Ordnung",
+        "failing": "{count} Fehler in Folge",
+        "unused": "Noch nicht verwendet",
+        "lastSuccess": "Zuletzt gesendet {when}",
+        "sendTest": "Test senden",
+        "rulesCount": "Regeln"
+    },
+    "rules": {
+        "title": "Regeln",
+        "description": "Jede Regel sendet die gewählten Ereignisse gefiltert an einen Kanal, sofort oder als Zusammenfassung.",
+        "add": "Regel hinzufügen",
+        "edit": "Regel bearbeiten",
+        "empty": "Noch keine Regeln. Fügen Sie zuerst einen Kanal und dann eine Regel hinzu.",
+        "name": "Name",
+        "channel": "Kanal",
+        "events": "Ereignisse",
+        "filters": "Filter",
+        "filtersHelp": "Filter gelten für Ereignisse, die diese Information enthalten. Andere Ereignisse der Regel werden nicht gefiltert.",
+        "warehouses": "Lager",
+        "categories": "Kategorien",
+        "anyWarehouse": "Alle Lager",
+        "anyCategory": "Alle Kategorien",
+        "minQuantity": "Mindestmenge",
+        "minQuantityHelp": "Betroffene Einheiten, zum Beispiel der Umfang einer Bestandskorrektur.",
+        "minValue": "Mindestwert",
+        "minValueHelp": "Betroffener Geldbetrag, zum Beispiel eine Auftragssumme oder der Wert einer Korrektur.",
+        "delivery": "Zustellung",
+        "digest": "Senden",
+        "digestOff": "Jedes Ereignis sofort",
+        "digestHourly": "Stündliche Zusammenfassung",
+        "digestDaily": "Tägliche Zusammenfassung",
+        "digestHour": "Tägliche Zusammenfassung um",
+        "quietHours": "Ruhezeiten",
+        "quietHelp": "Ereignisse während der Ruhezeiten werden zurückgehalten und nach deren Ende gesammelt gesendet.",
+        "quietFrom": "Von",
+        "quietTo": "Bis",
+        "timezone": "Zeitzone",
+        "schedule": "Zeitplan",
+        "immediate": "Sofort",
+        "dailyAt": "Täglich um {hour}",
+        "quietSummary": "Ruhezeit {from} bis {to}",
+        "noFilters": "Keine Filter"
+    },
+    "groups": {
+        "stock": "Bestand",
+        "orders": "Aufträge",
+        "purchasing": "Einkauf",
+        "approvals": "Genehmigungen",
+        "returns": "Retouren",
+        "shipping": "Versand",
+        "imports": "Importe"
+    },
+    "events": {
+        "stock": {
+            "low": "Niedriger Bestand",
+            "warehouse_low": "Niedriger Bestand in einem Lager",
+            "variant_low": "Niedriger Bestand (Variante)",
+            "out": "Nicht vorrätig",
+            "adjusted": "Bestand korrigiert"
+        },
+        "order": {
+            "created": "Auftrag erstellt",
+            "approved": "Auftrag genehmigt",
+            "shipped": "Auftrag versendet",
+            "cancelled": "Auftrag storniert"
+        },
+        "purchase_order": {
+            "sent": "Bestellung gesendet",
+            "received": "Bestellung eingegangen"
+        },
+        "approval": {
+            "requested": "Genehmigung angefordert",
+            "decided": "Genehmigung entschieden"
+        },
+        "return": {
+            "requested": "Retoure angefordert"
+        },
+        "shipment": {
+            "delivered": "Sendung zugestellt"
+        },
+        "import": {
+            "finished": "Import abgeschlossen"
+        }
+    },
+    "log": {
+        "title": "Zustellprotokoll",
+        "description": "Jede an Slack gesendete, für eine Zusammenfassung zurückgehaltene, erneut versuchte oder fehlgeschlagene Nachricht. Fehlgeschlagene Nachrichten können erneut gesendet werden.",
+        "all": "Alle",
+        "allChannels": "Alle Kanäle",
+        "when": "Zeitpunkt",
+        "message": "Nachricht",
+        "channel": "Kanal",
+        "rule": "Regel",
+        "status": "Status",
+        "attempts": "Versuche",
+        "details": "Details",
+        "resend": "Erneut senden",
+        "resendAll": "Alle fehlgeschlagenen erneut senden",
+        "empty": "Noch keine Einträge.",
+        "test": "Testnachricht",
+        "digestOf": "Zusammenfassung von {count} Ereignissen",
+        "heldUntil": "Zurückgehalten bis {when}",
+        "nextAttempt": "Nächster Versuch {when}",
+        "sentAt": "Gesendet {when}",
+        "previous": "Zurück",
+        "next": "Weiter",
+        "page": "Seite {current} von {last}"
+    },
+    "status": {
+        "held": "Zurückgehalten",
+        "batched": "In Zusammenfassung",
+        "pending": "In Warteschlange",
+        "sending": "Wird gesendet",
+        "retrying": "Neuer Versuch",
+        "sent": "Gesendet",
+        "dead": "Fehlgeschlagen"
+    },
+    "account": {
+        "title": "Mein Slack-Konto",
+        "description": "Verknüpfen Sie Ihr Slack-Konto mit Ihrem Inventoros-Benutzer, um Anfragen aus Slack zu genehmigen und abzulehnen. Dort gelten Ihre eigenen Inventoros-Berechtigungen.",
+        "linked": "Verknüpfte Konten",
+        "none": "Ihr Slack-Konto ist noch nicht verknüpft.",
+        "unlink": "Verknüpfung aufheben",
+        "link": "Slack-Konto verknüpfen",
+        "app": "Slack-App",
+        "member": "Ihre Slack-Mitglieds-ID",
+        "memberHelp": "In Slack: Ihr Profil, das Menü mit den drei Punkten, Mitglieds-ID kopieren. Sie beginnt mit U.",
+        "send": "Bestätigung in Slack an mich senden",
+        "how": "Wir senden Ihnen eine Direktnachricht in Slack. Die Verknüpfung wird erst hergestellt, wenn Sie sie dort bestätigen, sodass niemand das Konto einer anderen Person verknüpfen kann.",
+        "noApps": "Noch keine Slack-App in Ihrer Organisation akzeptiert Genehmigungen aus Slack. Bitten Sie einen Administrator, dies zu aktivieren."
+    },
+    "permissions": {
+        "manage": {
+            "label": "Slack verwalten",
+            "description": "Slack verbinden, Kanäle und Routing-Regeln festlegen, Testnachrichten senden und fehlgeschlagene Zustellungen erneut senden"
+        },
+        "view_log": {
+            "label": "Slack-Zustellprotokoll anzeigen",
+            "description": "Sehen, welche Benachrichtigungen an Slack gesendet wurden und warum welche fehlgeschlagen sind"
+        }
+    }
+}

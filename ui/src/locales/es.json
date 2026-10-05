@@ -1,0 +1,211 @@
+{
+    "nav": {
+        "channels": "Canales",
+        "rules": "Reglas",
+        "log": "Registro de envíos",
+        "account": "Mi cuenta de Slack"
+    },
+    "common": {
+        "add": "Añadir",
+        "edit": "Editar",
+        "delete": "Eliminar",
+        "save": "Guardar",
+        "saving": "Guardando...",
+        "cancel": "Cancelar",
+        "active": "Activo",
+        "inactive": "Desactivado",
+        "never": "Nunca",
+        "none": "Ninguno",
+        "confirmDelete": "¿Eliminar {name}? Esta acción no se puede deshacer.",
+        "optional": "Opcional",
+        "turnOn": "Activar",
+        "turnOff": "Desactivar",
+        "keepBlank": "Déjelo en blanco para conservar el valor guardado."
+    },
+    "limited": {
+        "title": "Algunos eventos requieren una versión más reciente de Inventoros",
+        "body": "Esta versión de Inventoros aún no notifica {events}. Las reglas para ellos se conservan y empezarán a funcionar tras la actualización."
+    },
+    "settings": {
+        "title": "Slack",
+        "description": "Envíe eventos de Inventoros a canales de Slack. Añada un canal y luego elija qué recibe en la pestaña Reglas.",
+        "connections": "Apps de Slack",
+        "connectionsHelp": "Una app de Slack con token de bot publica en cualquier canal al que se la invite y puede mostrar botones de aprobar y rechazar. Los canales con webhook entrante no la necesitan.",
+        "addConnection": "Añadir app de Slack",
+        "editConnection": "Editar app de Slack",
+        "noConnections": "Aún no hay ninguna app de Slack. Solo la necesita para canales de bot o botones de aprobación.",
+        "name": "Nombre",
+        "workspace": "Espacio de trabajo",
+        "botToken": "Token de bot",
+        "botTokenHelp": "Empieza por xoxb-. Requiere el permiso chat:write.",
+        "signingSecret": "Secreto de firma",
+        "signingSecretHelp": "En Basic Information de su app de Slack. Necesario para los botones de aprobar y rechazar.",
+        "interactive": "Aprobar y rechazar desde Slack",
+        "interactiveHelp": "Muestra botones de aprobar y rechazar en las solicitudes de aprobación. Los usuarios deben vincular primero su cuenta de Slack, y se aplican sus propios permisos de Inventoros.",
+        "interactionUrl": "URL de solicitud de interactividad",
+        "interactionUrlHelp": "Péguela en Interactivity and Shortcuts de su app de Slack.",
+        "verified": "Verificado",
+        "notVerified": "No verificado",
+        "verify": "Comprobar token",
+        "stored": "Guardado",
+        "missing": "Falta",
+        "channels": "Canales",
+        "channelsHelp": "Adónde van los mensajes. Cada canal tiene su propio límite de envío y su propio estado.",
+        "addChannel": "Añadir canal",
+        "editChannel": "Editar canal",
+        "noChannels": "Aún no hay ningún canal. Añada un webhook entrante o un canal de bot.",
+        "kind": "Tipo",
+        "kindWebhook": "Webhook entrante",
+        "kindBot": "Canal de bot",
+        "webhookUrl": "URL del webhook entrante",
+        "webhookUrlHelp": "https://hooks.slack.com/services/... desde Incoming Webhooks en su app de Slack.",
+        "connection": "App de Slack",
+        "connectionWebhookHelp": "Opcional: la app que creó este webhook, para mostrar botones de aprobar y rechazar.",
+        "slackChannel": "Canal de Slack",
+        "slackChannelHelp": "ID del canal (C0123ABC) o nombre. Invite primero a la app al canal.",
+        "rate": "Mensajes por minuto",
+        "rateHelp": "Los mensajes adicionales esperan al siguiente hueco libre. Slack permite aproximadamente uno por segundo y canal.",
+        "target": "Destino",
+        "health": "Estado",
+        "healthy": "Correcto",
+        "failing": "{count} fallos seguidos",
+        "unused": "Aún sin usar",
+        "lastSuccess": "Último envío {when}",
+        "sendTest": "Enviar prueba",
+        "rulesCount": "Reglas"
+    },
+    "rules": {
+        "title": "Reglas",
+        "description": "Cada regla envía los eventos que elija a un canal, filtrados, al momento o como resumen.",
+        "add": "Añadir regla",
+        "edit": "Editar regla",
+        "empty": "Aún no hay reglas. Añada primero un canal y luego una regla.",
+        "name": "Nombre",
+        "channel": "Canal",
+        "events": "Eventos",
+        "filters": "Filtros",
+        "filtersHelp": "Los filtros se aplican a los eventos que incluyen esa información; los demás eventos de la regla no se filtran.",
+        "warehouses": "Almacenes",
+        "categories": "Categorías",
+        "anyWarehouse": "Cualquier almacén",
+        "anyCategory": "Cualquier categoría",
+        "minQuantity": "Cantidad mínima",
+        "minQuantityHelp": "Unidades implicadas, por ejemplo el tamaño de un ajuste de stock.",
+        "minValue": "Valor mínimo",
+        "minValueHelp": "Importe implicado, por ejemplo el total de un pedido o el valor de un ajuste.",
+        "delivery": "Envío",
+        "digest": "Enviar",
+        "digestOff": "Cada evento al momento",
+        "digestHourly": "Resumen cada hora",
+        "digestDaily": "Resumen diario",
+        "digestHour": "Resumen diario a las",
+        "quietHours": "Horas de silencio",
+        "quietHelp": "Los eventos durante las horas de silencio se retienen y se envían juntos cuando terminan.",
+        "quietFrom": "Desde",
+        "quietTo": "Hasta",
+        "timezone": "Zona horaria",
+        "schedule": "Programación",
+        "immediate": "Al momento",
+        "dailyAt": "Diario a las {hour}",
+        "quietSummary": "silencio de {from} a {to}",
+        "noFilters": "Sin filtros"
+    },
+    "groups": {
+        "stock": "Stock",
+        "orders": "Pedidos",
+        "purchasing": "Compras",
+        "approvals": "Aprobaciones",
+        "returns": "Devoluciones",
+        "shipping": "Envíos",
+        "imports": "Importaciones"
+    },
+    "events": {
+        "stock": {
+            "low": "Stock bajo",
+            "warehouse_low": "Stock bajo en un almacén",
+            "variant_low": "Stock bajo (variante)",
+            "out": "Sin stock",
+            "adjusted": "Stock ajustado"
+        },
+        "order": {
+            "created": "Pedido creado",
+            "approved": "Pedido aprobado",
+            "shipped": "Pedido enviado",
+            "cancelled": "Pedido cancelado"
+        },
+        "purchase_order": {
+            "sent": "Orden de compra enviada",
+            "received": "Orden de compra recibida"
+        },
+        "approval": {
+            "requested": "Aprobación solicitada",
+            "decided": "Aprobación resuelta"
+        },
+        "return": {
+            "requested": "Devolución solicitada"
+        },
+        "shipment": {
+            "delivered": "Envío entregado"
+        },
+        "import": {
+            "finished": "Importación finalizada"
+        }
+    },
+    "log": {
+        "title": "Registro de envíos",
+        "description": "Cada mensaje enviado a Slack, retenido para un resumen, reintentado o fallido. Los mensajes fallidos se pueden reenviar.",
+        "all": "Todos",
+        "allChannels": "Todos los canales",
+        "when": "Cuándo",
+        "message": "Mensaje",
+        "channel": "Canal",
+        "rule": "Regla",
+        "status": "Estado",
+        "attempts": "Intentos",
+        "details": "Detalles",
+        "resend": "Reenviar",
+        "resendAll": "Reenviar todos los fallidos",
+        "empty": "Aún no hay nada.",
+        "test": "Mensaje de prueba",
+        "digestOf": "Resumen de {count} eventos",
+        "heldUntil": "Retenido hasta {when}",
+        "nextAttempt": "Próximo intento {when}",
+        "sentAt": "Enviado {when}",
+        "previous": "Anterior",
+        "next": "Siguiente",
+        "page": "Página {current} de {last}"
+    },
+    "status": {
+        "held": "Retenido",
+        "batched": "En un resumen",
+        "pending": "En cola",
+        "sending": "Enviando",
+        "retrying": "Reintentando",
+        "sent": "Enviado",
+        "dead": "Fallido"
+    },
+    "account": {
+        "title": "Mi cuenta de Slack",
+        "description": "Vincule su cuenta de Slack a su usuario de Inventoros para aprobar y rechazar solicitudes desde Slack. Allí se aplican sus propios permisos de Inventoros.",
+        "linked": "Cuentas vinculadas",
+        "none": "Su cuenta de Slack aún no está vinculada.",
+        "unlink": "Desvincular",
+        "link": "Vincular una cuenta de Slack",
+        "app": "App de Slack",
+        "member": "Su ID de miembro de Slack",
+        "memberHelp": "En Slack: su perfil, el menú de tres puntos, Copiar ID de miembro. Empieza por U.",
+        "send": "Enviarme una confirmación en Slack",
+        "how": "Le enviamos un mensaje directo en Slack. La vinculación solo se realiza cuando la confirma allí, para que nadie pueda vincular la cuenta de otra persona.",
+        "noApps": "Ninguna app de Slack de su organización acepta todavía aprobaciones desde Slack. Pida a un administrador que lo active."
+    },
+    "permissions": {
+        "manage": {
+            "label": "Gestionar Slack",
+            "description": "Conectar Slack, elegir canales y reglas de enrutamiento, enviar mensajes de prueba y reenviar envíos fallidos"
+        },
+        "view_log": {
+            "label": "Ver el registro de envíos de Slack",
+            "description": "Ver qué notificaciones se enviaron a Slack y por qué fallaron algunas"
+        }
+    }
+}

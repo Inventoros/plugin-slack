@@ -1,0 +1,211 @@
+{
+    "nav": {
+        "channels": "Kanały",
+        "rules": "Reguły",
+        "log": "Dziennik wysyłek",
+        "account": "Moje konto Slack"
+    },
+    "common": {
+        "add": "Dodaj",
+        "edit": "Edytuj",
+        "delete": "Usuń",
+        "save": "Zapisz",
+        "saving": "Zapisywanie...",
+        "cancel": "Anuluj",
+        "active": "Aktywny",
+        "inactive": "Wyłączony",
+        "never": "Nigdy",
+        "none": "Brak",
+        "confirmDelete": "Usunąć {name}? Tej operacji nie można cofnąć.",
+        "optional": "Opcjonalnie",
+        "turnOn": "Włącz",
+        "turnOff": "Wyłącz",
+        "keepBlank": "Pozostaw puste, aby zachować zapisaną wartość."
+    },
+    "limited": {
+        "title": "Niektóre zdarzenia wymagają nowszej wersji Inventoros",
+        "body": "Ta wersja Inventoros nie zgłasza jeszcze zdarzeń: {events}. Reguły dla nich zostaną zachowane i zaczną działać po aktualizacji."
+    },
+    "settings": {
+        "title": "Slack",
+        "description": "Wysyłaj zdarzenia Inventoros do kanałów Slack. Dodaj kanał, a następnie na karcie Reguły wybierz, co ma do niego trafiać.",
+        "connections": "Aplikacje Slack",
+        "connectionsHelp": "Aplikacja Slack z tokenem bota publikuje w każdym kanale, do którego została zaproszona, i może wyświetlać przyciski zatwierdzania i odrzucania. Kanały z przychodzącym webhookiem jej nie potrzebują.",
+        "addConnection": "Dodaj aplikację Slack",
+        "editConnection": "Edytuj aplikację Slack",
+        "noConnections": "Brak aplikacji Slack. Jest potrzebna tylko do kanałów bota lub przycisków zatwierdzania.",
+        "name": "Nazwa",
+        "workspace": "Obszar roboczy",
+        "botToken": "Token bota",
+        "botTokenHelp": "Zaczyna się od xoxb-. Wymaga zakresu chat:write.",
+        "signingSecret": "Sekret podpisywania",
+        "signingSecretHelp": "Z sekcji Basic Information w aplikacji Slack. Wymagany do przycisków zatwierdzania i odrzucania.",
+        "interactive": "Zatwierdzanie i odrzucanie w Slacku",
+        "interactiveHelp": "Wyświetla przyciski zatwierdzania i odrzucania przy prośbach o zatwierdzenie. Użytkownicy muszą najpierw powiązać swoje konto Slack, a obowiązują ich własne uprawnienia w Inventoros.",
+        "interactionUrl": "URL żądań interaktywności",
+        "interactionUrlHelp": "Wklej go w sekcji Interactivity and Shortcuts w aplikacji Slack.",
+        "verified": "Zweryfikowano",
+        "notVerified": "Nie zweryfikowano",
+        "verify": "Sprawdź token",
+        "stored": "Zapisano",
+        "missing": "Brak",
+        "channels": "Kanały",
+        "channelsHelp": "Miejsca docelowe wiadomości. Każdy kanał ma własny limit wysyłki i stan.",
+        "addChannel": "Dodaj kanał",
+        "editChannel": "Edytuj kanał",
+        "noChannels": "Brak kanałów. Dodaj przychodzący webhook lub kanał bota.",
+        "kind": "Typ",
+        "kindWebhook": "Przychodzący webhook",
+        "kindBot": "Kanał bota",
+        "webhookUrl": "URL przychodzącego webhooka",
+        "webhookUrlHelp": "https://hooks.slack.com/services/... z sekcji Incoming Webhooks w aplikacji Slack.",
+        "connection": "Aplikacja Slack",
+        "connectionWebhookHelp": "Opcjonalnie: aplikacja, która utworzyła ten webhook, aby wyświetlać przyciski zatwierdzania i odrzucania.",
+        "slackChannel": "Kanał Slack",
+        "slackChannelHelp": "ID kanału (C0123ABC) lub nazwa. Najpierw zaproś aplikację do kanału.",
+        "rate": "Wiadomości na minutę",
+        "rateHelp": "Dodatkowe wiadomości czekają na kolejny wolny termin. Slack pozwala na około jedną wiadomość na sekundę w kanale.",
+        "target": "Miejsce docelowe",
+        "health": "Stan",
+        "healthy": "Sprawny",
+        "failing": "Nieudane z rzędu: {count}",
+        "unused": "Jeszcze nieużywany",
+        "lastSuccess": "Ostatnio wysłano {when}",
+        "sendTest": "Wyślij test",
+        "rulesCount": "Reguły"
+    },
+    "rules": {
+        "title": "Reguły",
+        "description": "Każda reguła wysyła wybrane zdarzenia do jednego kanału, z filtrami, od razu lub jako podsumowanie.",
+        "add": "Dodaj regułę",
+        "edit": "Edytuj regułę",
+        "empty": "Brak reguł. Najpierw dodaj kanał, a potem regułę.",
+        "name": "Nazwa",
+        "channel": "Kanał",
+        "events": "Zdarzenia",
+        "filters": "Filtry",
+        "filtersHelp": "Filtry dotyczą zdarzeń, które zawierają te informacje; pozostałe zdarzenia w regule nie są filtrowane.",
+        "warehouses": "Magazyny",
+        "categories": "Kategorie",
+        "anyWarehouse": "Dowolny magazyn",
+        "anyCategory": "Dowolna kategoria",
+        "minQuantity": "Minimalna ilość",
+        "minQuantityHelp": "Liczba jednostek, na przykład wielkość korekty stanu.",
+        "minValue": "Minimalna wartość",
+        "minValueHelp": "Kwota, na przykład suma zamówienia lub wartość korekty.",
+        "delivery": "Dostarczanie",
+        "digest": "Wysyłka",
+        "digestOff": "Każde zdarzenie od razu",
+        "digestHourly": "Podsumowanie co godzinę",
+        "digestDaily": "Podsumowanie dzienne",
+        "digestHour": "Podsumowanie dzienne o",
+        "quietHours": "Godziny ciszy",
+        "quietHelp": "Zdarzenia w godzinach ciszy są wstrzymywane i wysyłane razem po ich zakończeniu.",
+        "quietFrom": "Od",
+        "quietTo": "Do",
+        "timezone": "Strefa czasowa",
+        "schedule": "Harmonogram",
+        "immediate": "Od razu",
+        "dailyAt": "Codziennie o {hour}",
+        "quietSummary": "cisza od {from} do {to}",
+        "noFilters": "Brak filtrów"
+    },
+    "groups": {
+        "stock": "Stany magazynowe",
+        "orders": "Zamówienia",
+        "purchasing": "Zakupy",
+        "approvals": "Zatwierdzenia",
+        "returns": "Zwroty",
+        "shipping": "Wysyłka",
+        "imports": "Importy"
+    },
+    "events": {
+        "stock": {
+            "low": "Niski stan",
+            "warehouse_low": "Niski stan w magazynie",
+            "variant_low": "Niski stan (wariant)",
+            "out": "Brak na stanie",
+            "adjusted": "Skorygowano stan"
+        },
+        "order": {
+            "created": "Utworzono zamówienie",
+            "approved": "Zatwierdzono zamówienie",
+            "shipped": "Wysłano zamówienie",
+            "cancelled": "Anulowano zamówienie"
+        },
+        "purchase_order": {
+            "sent": "Wysłano zamówienie zakupu",
+            "received": "Przyjęto zamówienie zakupu"
+        },
+        "approval": {
+            "requested": "Poproszono o zatwierdzenie",
+            "decided": "Podjęto decyzję o zatwierdzeniu"
+        },
+        "return": {
+            "requested": "Zgłoszono zwrot"
+        },
+        "shipment": {
+            "delivered": "Dostarczono przesyłkę"
+        },
+        "import": {
+            "finished": "Zakończono import"
+        }
+    },
+    "log": {
+        "title": "Dziennik wysyłek",
+        "description": "Każda wiadomość wysłana do Slacka, wstrzymana do podsumowania, ponawiana lub nieudana. Nieudane wiadomości można wysłać ponownie.",
+        "all": "Wszystkie",
+        "allChannels": "Wszystkie kanały",
+        "when": "Kiedy",
+        "message": "Wiadomość",
+        "channel": "Kanał",
+        "rule": "Reguła",
+        "status": "Status",
+        "attempts": "Próby",
+        "details": "Szczegóły",
+        "resend": "Wyślij ponownie",
+        "resendAll": "Wyślij ponownie wszystkie nieudane",
+        "empty": "Na razie nic tu nie ma.",
+        "test": "Wiadomość testowa",
+        "digestOf": "Podsumowanie zdarzeń: {count}",
+        "heldUntil": "Wstrzymano do {when}",
+        "nextAttempt": "Kolejna próba {when}",
+        "sentAt": "Wysłano {when}",
+        "previous": "Poprzednia",
+        "next": "Następna",
+        "page": "Strona {current} z {last}"
+    },
+    "status": {
+        "held": "Wstrzymana",
+        "batched": "W podsumowaniu",
+        "pending": "W kolejce",
+        "sending": "Wysyłanie",
+        "retrying": "Ponawianie",
+        "sent": "Wysłana",
+        "dead": "Nieudana"
+    },
+    "account": {
+        "title": "Moje konto Slack",
+        "description": "Powiąż konto Slack ze swoim użytkownikiem Inventoros, aby zatwierdzać i odrzucać prośby w Slacku. Obowiązują tam Twoje własne uprawnienia w Inventoros.",
+        "linked": "Powiązane konta",
+        "none": "Twoje konto Slack nie jest jeszcze powiązane.",
+        "unlink": "Odłącz",
+        "link": "Powiąż konto Slack",
+        "app": "Aplikacja Slack",
+        "member": "Twój identyfikator członka Slack",
+        "memberHelp": "W Slacku: Twój profil, menu z trzema kropkami, Kopiuj identyfikator członka. Zaczyna się od U.",
+        "send": "Wyślij mi potwierdzenie w Slacku",
+        "how": "Wyślemy Ci wiadomość bezpośrednią w Slacku. Powiązanie powstanie dopiero po potwierdzeniu go tam, więc nikt nie może powiązać cudzego konta.",
+        "noApps": "Żadna aplikacja Slack w Twojej organizacji nie przyjmuje jeszcze zatwierdzeń ze Slacka. Poproś administratora o włączenie tej funkcji."
+    },
+    "permissions": {
+        "manage": {
+            "label": "Zarządzanie Slackiem",
+            "description": "Łączenie ze Slackiem, wybór kanałów i reguł kierowania, wysyłanie wiadomości testowych i ponowne wysyłanie nieudanych dostarczeń"
+        },
+        "view_log": {
+            "label": "Podgląd dziennika wysyłek Slack",
+            "description": "Sprawdzanie, które powiadomienia wysłano do Slacka i dlaczego niektóre się nie powiodły"
+        }
+    }
+}

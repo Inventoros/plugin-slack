@@ -1,0 +1,211 @@
+{
+    "nav": {
+        "channels": "Kanallar",
+        "rules": "Kurallar",
+        "log": "Gönderim günlüğü",
+        "account": "Slack hesabım"
+    },
+    "common": {
+        "add": "Ekle",
+        "edit": "Düzenle",
+        "delete": "Sil",
+        "save": "Kaydet",
+        "saving": "Kaydediliyor...",
+        "cancel": "İptal",
+        "active": "Etkin",
+        "inactive": "Kapalı",
+        "never": "Hiçbir zaman",
+        "none": "Yok",
+        "confirmDelete": "{name} silinsin mi? Bu işlem geri alınamaz.",
+        "optional": "İsteğe bağlı",
+        "turnOn": "Aç",
+        "turnOff": "Kapat",
+        "keepBlank": "Kayıtlı değeri korumak için boş bırakın."
+    },
+    "limited": {
+        "title": "Bazı olaylar daha yeni bir Inventoros sürümü gerektiriyor",
+        "body": "Bu Inventoros henüz şu olayları bildirmiyor: {events}. Bunlara ait kurallar korunur ve güncellemeden sonra çalışmaya başlar."
+    },
+    "settings": {
+        "title": "Slack",
+        "description": "Inventoros olaylarını Slack kanallarına gönderin. Bir kanal ekleyin, ardından Kurallar sekmesinde kanalın neleri alacağını seçin.",
+        "connections": "Slack uygulamaları",
+        "connectionsHelp": "Bot token'ı olan bir Slack uygulaması, davet edildiği her kanala mesaj gönderebilir ve onay ile ret düğmeleri gösterebilir. Gelen webhook kanalları için gerekmez.",
+        "addConnection": "Slack uygulaması ekle",
+        "editConnection": "Slack uygulamasını düzenle",
+        "noConnections": "Henüz Slack uygulaması yok. Yalnızca bot kanalları veya onay düğmeleri için gerekir.",
+        "name": "Ad",
+        "workspace": "Çalışma alanı",
+        "botToken": "Bot token'ı",
+        "botTokenHelp": "xoxb- ile başlar. chat:write kapsamı gerekir.",
+        "signingSecret": "İmzalama anahtarı",
+        "signingSecretHelp": "Slack uygulamanızdaki Basic Information bölümünden alınır. Onay ve ret düğmeleri için gereklidir.",
+        "interactive": "Slack üzerinden onayla ve reddet",
+        "interactiveHelp": "Onay isteklerinde onay ve ret düğmelerini gösterir. Kullanıcıların önce Slack hesaplarını bağlaması gerekir ve kendi Inventoros izinleri geçerli olur.",
+        "interactionUrl": "Etkileşim isteği URL'si",
+        "interactionUrlHelp": "Bunu Slack uygulamanızda Interactivity and Shortcuts bölümüne yapıştırın.",
+        "verified": "Doğrulandı",
+        "notVerified": "Doğrulanmadı",
+        "verify": "Token'ı kontrol et",
+        "stored": "Kaydedildi",
+        "missing": "Eksik",
+        "channels": "Kanallar",
+        "channelsHelp": "Mesajların gideceği yerler. Her kanalın kendi gönderim hızı sınırı ve durumu vardır.",
+        "addChannel": "Kanal ekle",
+        "editChannel": "Kanalı düzenle",
+        "noChannels": "Henüz kanal yok. Bir gelen webhook veya bot kanalı ekleyin.",
+        "kind": "Tür",
+        "kindWebhook": "Gelen webhook",
+        "kindBot": "Bot kanalı",
+        "webhookUrl": "Gelen webhook URL'si",
+        "webhookUrlHelp": "Slack uygulamanızdaki Incoming Webhooks bölümünden https://hooks.slack.com/services/... adresi.",
+        "connection": "Slack uygulaması",
+        "connectionWebhookHelp": "İsteğe bağlı: onay ve ret düğmelerini göstermek için bu webhook'u oluşturan uygulama.",
+        "slackChannel": "Slack kanalı",
+        "slackChannelHelp": "Kanal kimliği (C0123ABC) veya adı. Önce uygulamayı kanala davet edin.",
+        "rate": "Dakikadaki mesaj sayısı",
+        "rateHelp": "Fazla mesajlar bir sonraki boş zamanı bekler. Slack her kanal için saniyede yaklaşık bir mesaja izin verir.",
+        "target": "Hedef",
+        "health": "Durum",
+        "healthy": "Sorunsuz",
+        "failing": "Art arda {count} başarısız",
+        "unused": "Henüz kullanılmadı",
+        "lastSuccess": "Son gönderim {when}",
+        "sendTest": "Test gönder",
+        "rulesCount": "Kurallar"
+    },
+    "rules": {
+        "title": "Kurallar",
+        "description": "Her kural, seçtiğiniz olayları filtreleyerek tek bir kanala hemen ya da özet olarak gönderir.",
+        "add": "Kural ekle",
+        "edit": "Kuralı düzenle",
+        "empty": "Henüz kural yok. Önce bir kanal, ardından bir kural ekleyin.",
+        "name": "Ad",
+        "channel": "Kanal",
+        "events": "Olaylar",
+        "filters": "Filtreler",
+        "filtersHelp": "Filtreler yalnızca o bilgiyi içeren olaylara uygulanır; kuraldaki diğer olaylar filtrelenmez.",
+        "warehouses": "Depolar",
+        "categories": "Kategoriler",
+        "anyWarehouse": "Tüm depolar",
+        "anyCategory": "Tüm kategoriler",
+        "minQuantity": "Minimum miktar",
+        "minQuantityHelp": "İlgili birim sayısı, örneğin bir stok düzeltmesinin büyüklüğü.",
+        "minValue": "Minimum değer",
+        "minValueHelp": "İlgili tutar, örneğin bir sipariş toplamı veya bir düzeltmenin değeri.",
+        "delivery": "Gönderim",
+        "digest": "Gönder",
+        "digestOff": "Her olayı hemen",
+        "digestHourly": "Saatlik özet",
+        "digestDaily": "Günlük özet",
+        "digestHour": "Günlük özet saati",
+        "quietHours": "Sessiz saatler",
+        "quietHelp": "Sessiz saatlerdeki olaylar bekletilir ve sessiz saatler bitince birlikte gönderilir.",
+        "quietFrom": "Başlangıç",
+        "quietTo": "Bitiş",
+        "timezone": "Saat dilimi",
+        "schedule": "Zamanlama",
+        "immediate": "Hemen",
+        "dailyAt": "Her gün {hour}",
+        "quietSummary": "sessiz {from} - {to}",
+        "noFilters": "Filtre yok"
+    },
+    "groups": {
+        "stock": "Stok",
+        "orders": "Siparişler",
+        "purchasing": "Satın alma",
+        "approvals": "Onaylar",
+        "returns": "İadeler",
+        "shipping": "Sevkiyat",
+        "imports": "İçe aktarmalar"
+    },
+    "events": {
+        "stock": {
+            "low": "Düşük stok",
+            "warehouse_low": "Bir depoda düşük stok",
+            "variant_low": "Düşük stok (varyant)",
+            "out": "Stokta yok",
+            "adjusted": "Stok düzeltildi"
+        },
+        "order": {
+            "created": "Sipariş oluşturuldu",
+            "approved": "Sipariş onaylandı",
+            "shipped": "Sipariş gönderildi",
+            "cancelled": "Sipariş iptal edildi"
+        },
+        "purchase_order": {
+            "sent": "Satın alma siparişi gönderildi",
+            "received": "Satın alma siparişi teslim alındı"
+        },
+        "approval": {
+            "requested": "Onay istendi",
+            "decided": "Onay sonuçlandı"
+        },
+        "return": {
+            "requested": "İade istendi"
+        },
+        "shipment": {
+            "delivered": "Gönderi teslim edildi"
+        },
+        "import": {
+            "finished": "İçe aktarma tamamlandı"
+        }
+    },
+    "log": {
+        "title": "Gönderim günlüğü",
+        "description": "Slack'e gönderilen, özet için bekletilen, yeniden denenen veya başarısız olan her mesaj. Başarısız mesajlar yeniden gönderilebilir.",
+        "all": "Tümü",
+        "allChannels": "Tüm kanallar",
+        "when": "Zaman",
+        "message": "Mesaj",
+        "channel": "Kanal",
+        "rule": "Kural",
+        "status": "Durum",
+        "attempts": "Deneme",
+        "details": "Ayrıntılar",
+        "resend": "Yeniden gönder",
+        "resendAll": "Başarısız olanların tümünü yeniden gönder",
+        "empty": "Burada henüz bir şey yok.",
+        "test": "Test mesajı",
+        "digestOf": "{count} olayın özeti",
+        "heldUntil": "{when} tarihine kadar bekletiliyor",
+        "nextAttempt": "Sonraki deneme {when}",
+        "sentAt": "Gönderildi {when}",
+        "previous": "Önceki",
+        "next": "Sonraki",
+        "page": "Sayfa {current} / {last}"
+    },
+    "status": {
+        "held": "Bekletiliyor",
+        "batched": "Özette",
+        "pending": "Sırada",
+        "sending": "Gönderiliyor",
+        "retrying": "Yeniden deneniyor",
+        "sent": "Gönderildi",
+        "dead": "Başarısız"
+    },
+    "account": {
+        "title": "Slack hesabım",
+        "description": "Slack üzerinden istekleri onaylamak ve reddetmek için Slack hesabınızı Inventoros kullanıcınıza bağlayın. Orada kendi Inventoros izinleriniz geçerli olur.",
+        "linked": "Bağlı hesaplar",
+        "none": "Slack hesabınız henüz bağlanmadı.",
+        "unlink": "Bağlantıyı kaldır",
+        "link": "Slack hesabı bağla",
+        "app": "Slack uygulaması",
+        "member": "Slack üye kimliğiniz",
+        "memberHelp": "Slack'te: profiliniz, üç nokta menüsü, Üye kimliğini kopyala. U ile başlar.",
+        "send": "Bana Slack'te onay mesajı gönder",
+        "how": "Size Slack'te doğrudan mesaj göndeririz. Bağlantı yalnızca orada onayladığınızda kurulur, böylece kimse başkasının hesabını bağlayamaz.",
+        "noApps": "Kuruluşunuzdaki hiçbir Slack uygulaması henüz Slack üzerinden onay kabul etmiyor. Bir yöneticiden bunu açmasını isteyin."
+    },
+    "permissions": {
+        "manage": {
+            "label": "Slack'i yönet",
+            "description": "Slack'i bağlama, kanalları ve yönlendirme kurallarını seçme, test mesajı gönderme ve başarısız gönderimleri yeniden gönderme"
+        },
+        "view_log": {
+            "label": "Slack gönderim günlüğünü görüntüle",
+            "description": "Slack'e hangi bildirimlerin gönderildiğini ve başarısız olanların nedenini görme"
+        }
+    }
+}

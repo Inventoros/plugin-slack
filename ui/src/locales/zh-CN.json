@@ -1,0 +1,211 @@
+{
+    "nav": {
+        "channels": "频道",
+        "rules": "规则",
+        "log": "发送日志",
+        "account": "我的 Slack 账号"
+    },
+    "common": {
+        "add": "添加",
+        "edit": "编辑",
+        "delete": "删除",
+        "save": "保存",
+        "saving": "正在保存...",
+        "cancel": "取消",
+        "active": "已启用",
+        "inactive": "已关闭",
+        "never": "从未",
+        "none": "无",
+        "confirmDelete": "删除 {name}？此操作无法撤销。",
+        "optional": "可选",
+        "turnOn": "开启",
+        "turnOff": "关闭",
+        "keepBlank": "留空以保留已保存的值。"
+    },
+    "limited": {
+        "title": "部分事件需要更新版本的 Inventoros",
+        "body": "当前 Inventoros 尚不支持通知 {events}。相关规则会保留，并在更新后开始生效。"
+    },
+    "settings": {
+        "title": "Slack",
+        "description": "将 Inventoros 事件发送到 Slack 频道。先添加频道，然后在“规则”标签页中选择它接收的内容。",
+        "connections": "Slack 应用",
+        "connectionsHelp": "带有机器人令牌的 Slack 应用可以在其受邀的任何频道中发帖，并可显示批准和拒绝按钮。传入 Webhook 频道无需应用。",
+        "addConnection": "添加 Slack 应用",
+        "editConnection": "编辑 Slack 应用",
+        "noConnections": "还没有 Slack 应用。仅在使用机器人频道或审批按钮时才需要。",
+        "name": "名称",
+        "workspace": "工作区",
+        "botToken": "机器人令牌",
+        "botTokenHelp": "以 xoxb- 开头。需要 chat:write 权限范围。",
+        "signingSecret": "签名密钥",
+        "signingSecretHelp": "位于 Slack 应用的 Basic Information 中。批准和拒绝按钮需要此项。",
+        "interactive": "在 Slack 中批准和拒绝",
+        "interactiveHelp": "在审批请求中显示批准和拒绝按钮。用户须先关联其 Slack 账号，并适用其本人的 Inventoros 权限。",
+        "interactionUrl": "交互请求 URL",
+        "interactionUrlHelp": "将其粘贴到 Slack 应用的 Interactivity and Shortcuts 中。",
+        "verified": "已验证",
+        "notVerified": "未验证",
+        "verify": "检查令牌",
+        "stored": "已保存",
+        "missing": "缺失",
+        "channels": "频道",
+        "channelsHelp": "消息的发送位置。每个频道都有各自的发送速率限制和健康状态。",
+        "addChannel": "添加频道",
+        "editChannel": "编辑频道",
+        "noChannels": "还没有频道。请添加传入 Webhook 或机器人频道。",
+        "kind": "类型",
+        "kindWebhook": "传入 Webhook",
+        "kindBot": "机器人频道",
+        "webhookUrl": "传入 Webhook URL",
+        "webhookUrlHelp": "来自 Slack 应用 Incoming Webhooks 中的 https://hooks.slack.com/services/...。",
+        "connection": "Slack 应用",
+        "connectionWebhookHelp": "可选：创建此 Webhook 的应用，用于显示批准和拒绝按钮。",
+        "slackChannel": "Slack 频道",
+        "slackChannelHelp": "频道 ID (C0123ABC) 或名称。请先邀请应用加入该频道。",
+        "rate": "每分钟消息数",
+        "rateHelp": "超出的消息会等待下一个空闲时段。Slack 允许每个频道每秒约发送一条消息。",
+        "target": "目标",
+        "health": "健康状态",
+        "healthy": "正常",
+        "failing": "连续失败 {count} 次",
+        "unused": "尚未使用",
+        "lastSuccess": "上次发送于 {when}",
+        "sendTest": "发送测试",
+        "rulesCount": "规则"
+    },
+    "rules": {
+        "title": "规则",
+        "description": "每条规则将您选择的事件经过筛选后发送到一个频道，可立即发送或以摘要形式发送。",
+        "add": "添加规则",
+        "edit": "编辑规则",
+        "empty": "还没有规则。请先添加频道，再添加规则。",
+        "name": "名称",
+        "channel": "频道",
+        "events": "事件",
+        "filters": "筛选条件",
+        "filtersHelp": "筛选条件仅适用于包含相应信息的事件；规则中的其他事件不受筛选。",
+        "warehouses": "仓库",
+        "categories": "分类",
+        "anyWarehouse": "任意仓库",
+        "anyCategory": "任意分类",
+        "minQuantity": "最小数量",
+        "minQuantityHelp": "涉及的数量，例如库存调整的数量。",
+        "minValue": "最小金额",
+        "minValueHelp": "涉及的金额，例如订单总额或调整金额。",
+        "delivery": "发送",
+        "digest": "发送方式",
+        "digestOff": "每个事件立即发送",
+        "digestHourly": "每小时摘要",
+        "digestDaily": "每日摘要",
+        "digestHour": "每日摘要发送时间",
+        "quietHours": "免打扰时段",
+        "quietHelp": "免打扰时段内的事件会被暂存，并在时段结束后一并发送。",
+        "quietFrom": "开始",
+        "quietTo": "结束",
+        "timezone": "时区",
+        "schedule": "计划",
+        "immediate": "立即",
+        "dailyAt": "每日 {hour}",
+        "quietSummary": "{from} 至 {to} 免打扰",
+        "noFilters": "无筛选条件"
+    },
+    "groups": {
+        "stock": "库存",
+        "orders": "订单",
+        "purchasing": "采购",
+        "approvals": "审批",
+        "returns": "退货",
+        "shipping": "配送",
+        "imports": "导入"
+    },
+    "events": {
+        "stock": {
+            "low": "库存不足",
+            "warehouse_low": "仓库库存不足",
+            "variant_low": "库存不足（变体）",
+            "out": "缺货",
+            "adjusted": "库存已调整"
+        },
+        "order": {
+            "created": "订单已创建",
+            "approved": "订单已批准",
+            "shipped": "订单已发货",
+            "cancelled": "订单已取消"
+        },
+        "purchase_order": {
+            "sent": "采购单已发送",
+            "received": "采购单已收货"
+        },
+        "approval": {
+            "requested": "已请求审批",
+            "decided": "审批已决定"
+        },
+        "return": {
+            "requested": "已申请退货"
+        },
+        "shipment": {
+            "delivered": "货件已送达"
+        },
+        "import": {
+            "finished": "导入已完成"
+        }
+    },
+    "log": {
+        "title": "发送日志",
+        "description": "所有发送到 Slack、为摘要暂存、正在重试或已失败的消息。失败的消息可以重新发送。",
+        "all": "全部",
+        "allChannels": "所有频道",
+        "when": "时间",
+        "message": "消息",
+        "channel": "频道",
+        "rule": "规则",
+        "status": "状态",
+        "attempts": "尝试次数",
+        "details": "详情",
+        "resend": "重新发送",
+        "resendAll": "重新发送所有失败消息",
+        "empty": "暂无内容。",
+        "test": "测试消息",
+        "digestOf": "{count} 个事件的摘要",
+        "heldUntil": "暂存至 {when}",
+        "nextAttempt": "下次尝试 {when}",
+        "sentAt": "发送于 {when}",
+        "previous": "上一页",
+        "next": "下一页",
+        "page": "第 {current} 页，共 {last} 页"
+    },
+    "status": {
+        "held": "已暂存",
+        "batched": "已加入摘要",
+        "pending": "排队中",
+        "sending": "发送中",
+        "retrying": "重试中",
+        "sent": "已发送",
+        "dead": "失败"
+    },
+    "account": {
+        "title": "我的 Slack 账号",
+        "description": "将您的 Slack 账号关联到 Inventoros 用户，即可在 Slack 中批准和拒绝请求。届时将适用您本人的 Inventoros 权限。",
+        "linked": "已关联账号",
+        "none": "您的 Slack 账号尚未关联。",
+        "unlink": "取消关联",
+        "link": "关联 Slack 账号",
+        "app": "Slack 应用",
+        "member": "您的 Slack 成员 ID",
+        "memberHelp": "在 Slack 中：打开您的个人资料，点击三点菜单，选择 Copy member ID。以 U 开头。",
+        "send": "在 Slack 中向我发送确认",
+        "how": "我们会在 Slack 中向您发送一条私信。只有在您确认后才会完成关联，因此任何人都无法关联他人的账号。",
+        "noApps": "您的组织中还没有允许从 Slack 审批的 Slack 应用。请联系管理员开启。"
+    },
+    "permissions": {
+        "manage": {
+            "label": "管理 Slack",
+            "description": "连接 Slack，选择频道和路由规则，发送测试消息，重新发送失败的消息"
+        },
+        "view_log": {
+            "label": "查看 Slack 发送日志",
+            "description": "查看哪些通知已发送到 Slack 以及失败原因"
+        }
+    }
+}

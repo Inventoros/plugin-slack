@@ -1,0 +1,211 @@
+{
+    "nav": {
+        "channels": "القنوات",
+        "rules": "القواعد",
+        "log": "سجل التسليم",
+        "account": "حسابي في Slack"
+    },
+    "common": {
+        "add": "إضافة",
+        "edit": "تعديل",
+        "delete": "حذف",
+        "save": "حفظ",
+        "saving": "جارٍ الحفظ...",
+        "cancel": "إلغاء",
+        "active": "نشط",
+        "inactive": "متوقف",
+        "never": "أبدًا",
+        "none": "لا شيء",
+        "confirmDelete": "حذف {name}؟ لا يمكن التراجع عن هذا الإجراء.",
+        "optional": "اختياري",
+        "turnOn": "تشغيل",
+        "turnOff": "إيقاف",
+        "keepBlank": "اتركه فارغًا للإبقاء على القيمة المحفوظة."
+    },
+    "limited": {
+        "title": "بعض الأحداث تتطلب إصدارًا أحدث من Inventoros",
+        "body": "هذا الإصدار من Inventoros لا يعلن عن {events} بعد. يتم الاحتفاظ بقواعدها وستبدأ بالعمل بعد التحديث."
+    },
+    "settings": {
+        "title": "Slack",
+        "description": "أرسل أحداث Inventoros إلى قنوات Slack. أضف قناة، ثم اختر ما تستقبله من تبويب القواعد.",
+        "connections": "تطبيقات Slack",
+        "connectionsHelp": "يمكن لتطبيق Slack الذي يملك رمز بوت النشر في أي قناة تمت دعوته إليها، وعرض زرَّي الموافقة والرفض. لا تحتاج قنوات الويب هوك الواردة إلى تطبيق.",
+        "addConnection": "إضافة تطبيق Slack",
+        "editConnection": "تعديل تطبيق Slack",
+        "noConnections": "لا يوجد تطبيق Slack بعد. تحتاج إليه فقط لقنوات البوت أو أزرار الموافقة.",
+        "name": "الاسم",
+        "workspace": "مساحة العمل",
+        "botToken": "رمز البوت",
+        "botTokenHelp": "يبدأ بـ xoxb-. يتطلب صلاحية chat:write.",
+        "signingSecret": "سر التوقيع",
+        "signingSecretHelp": "من قسم Basic Information في تطبيق Slack. مطلوب لزرَّي الموافقة والرفض.",
+        "interactive": "الموافقة والرفض من Slack",
+        "interactiveHelp": "يعرض زرَّي الموافقة والرفض في طلبات الموافقة. يجب على المستخدمين ربط حساباتهم في Slack أولًا، وتُطبَّق صلاحياتهم في Inventoros.",
+        "interactionUrl": "عنوان URL لطلبات التفاعل",
+        "interactionUrlHelp": "الصقه في قسم Interactivity and Shortcuts في تطبيق Slack.",
+        "verified": "تم التحقق",
+        "notVerified": "لم يتم التحقق",
+        "verify": "فحص الرمز",
+        "stored": "محفوظ",
+        "missing": "مفقود",
+        "channels": "القنوات",
+        "channelsHelp": "وجهة الرسائل. لكل قناة حد خاص لمعدل الإرسال وحالة خاصة.",
+        "addChannel": "إضافة قناة",
+        "editChannel": "تعديل القناة",
+        "noChannels": "لا توجد قناة بعد. أضف ويب هوك واردًا أو قناة بوت.",
+        "kind": "النوع",
+        "kindWebhook": "ويب هوك وارد",
+        "kindBot": "قناة بوت",
+        "webhookUrl": "عنوان URL للويب هوك الوارد",
+        "webhookUrlHelp": "https://hooks.slack.com/services/... من قسم Incoming Webhooks في تطبيق Slack.",
+        "connection": "تطبيق Slack",
+        "connectionWebhookHelp": "اختياري: التطبيق الذي أنشأ هذا الويب هوك، لعرض زرَّي الموافقة والرفض.",
+        "slackChannel": "قناة Slack",
+        "slackChannelHelp": "معرّف القناة (C0123ABC) أو اسمها. ادعُ التطبيق إلى القناة أولًا.",
+        "rate": "الرسائل في الدقيقة",
+        "rateHelp": "تنتظر الرسائل الإضافية الفترة المتاحة التالية. يسمح Slack برسالة واحدة تقريبًا في الثانية لكل قناة.",
+        "target": "الوجهة",
+        "health": "الحالة",
+        "healthy": "سليمة",
+        "failing": "{count} إخفاقات متتالية",
+        "unused": "لم تُستخدم بعد",
+        "lastSuccess": "آخر إرسال {when}",
+        "sendTest": "إرسال تجربة",
+        "rulesCount": "القواعد"
+    },
+    "rules": {
+        "title": "القواعد",
+        "description": "ترسل كل قاعدة الأحداث التي تختارها إلى قناة واحدة، مع التصفية، فورًا أو كملخص.",
+        "add": "إضافة قاعدة",
+        "edit": "تعديل القاعدة",
+        "empty": "لا توجد قواعد بعد. أضف قناة أولًا، ثم قاعدة.",
+        "name": "الاسم",
+        "channel": "القناة",
+        "events": "الأحداث",
+        "filters": "عوامل التصفية",
+        "filtersHelp": "تنطبق عوامل التصفية على الأحداث التي تحمل تلك المعلومات، ولا تتم تصفية الأحداث الأخرى في القاعدة.",
+        "warehouses": "المستودعات",
+        "categories": "الفئات",
+        "anyWarehouse": "أي مستودع",
+        "anyCategory": "أي فئة",
+        "minQuantity": "الحد الأدنى للكمية",
+        "minQuantityHelp": "عدد الوحدات المعنية، مثل حجم تعديل المخزون.",
+        "minValue": "الحد الأدنى للقيمة",
+        "minValueHelp": "المبلغ المعني، مثل إجمالي الطلب أو قيمة التعديل.",
+        "delivery": "التسليم",
+        "digest": "الإرسال",
+        "digestOff": "كل حدث فورًا",
+        "digestHourly": "ملخص كل ساعة",
+        "digestDaily": "ملخص يومي",
+        "digestHour": "الملخص اليومي في",
+        "quietHours": "ساعات الهدوء",
+        "quietHelp": "تُحتجز الأحداث خلال ساعات الهدوء وتُرسل معًا عند انتهائها.",
+        "quietFrom": "من",
+        "quietTo": "إلى",
+        "timezone": "المنطقة الزمنية",
+        "schedule": "الجدول",
+        "immediate": "فورًا",
+        "dailyAt": "يوميًا في {hour}",
+        "quietSummary": "هدوء من {from} إلى {to}",
+        "noFilters": "بلا عوامل تصفية"
+    },
+    "groups": {
+        "stock": "المخزون",
+        "orders": "الطلبات",
+        "purchasing": "المشتريات",
+        "approvals": "الموافقات",
+        "returns": "المرتجعات",
+        "shipping": "الشحن",
+        "imports": "الاستيراد"
+    },
+    "events": {
+        "stock": {
+            "low": "مخزون منخفض",
+            "warehouse_low": "مخزون منخفض في مستودع",
+            "variant_low": "مخزون منخفض (متغير)",
+            "out": "نفد المخزون",
+            "adjusted": "تم تعديل المخزون"
+        },
+        "order": {
+            "created": "تم إنشاء طلب",
+            "approved": "تمت الموافقة على الطلب",
+            "shipped": "تم شحن الطلب",
+            "cancelled": "تم إلغاء الطلب"
+        },
+        "purchase_order": {
+            "sent": "تم إرسال أمر الشراء",
+            "received": "تم استلام أمر الشراء"
+        },
+        "approval": {
+            "requested": "تم طلب موافقة",
+            "decided": "تم البت في الموافقة"
+        },
+        "return": {
+            "requested": "تم طلب إرجاع"
+        },
+        "shipment": {
+            "delivered": "تم تسليم الشحنة"
+        },
+        "import": {
+            "finished": "اكتمل الاستيراد"
+        }
+    },
+    "log": {
+        "title": "سجل التسليم",
+        "description": "كل رسالة أُرسلت إلى Slack أو احتُجزت لملخص أو أُعيدت محاولتها أو فشلت. يمكن إرسال الرسائل الفاشلة مرة أخرى.",
+        "all": "الكل",
+        "allChannels": "كل القنوات",
+        "when": "الوقت",
+        "message": "الرسالة",
+        "channel": "القناة",
+        "rule": "القاعدة",
+        "status": "الحالة",
+        "attempts": "المحاولات",
+        "details": "التفاصيل",
+        "resend": "إعادة الإرسال",
+        "resendAll": "إعادة إرسال كل الفاشلة",
+        "empty": "لا يوجد شيء هنا بعد.",
+        "test": "رسالة تجريبية",
+        "digestOf": "ملخص لـ {count} أحداث",
+        "heldUntil": "محتجزة حتى {when}",
+        "nextAttempt": "المحاولة التالية {when}",
+        "sentAt": "أُرسلت {when}",
+        "previous": "السابق",
+        "next": "التالي",
+        "page": "الصفحة {current} من {last}"
+    },
+    "status": {
+        "held": "محتجزة",
+        "batched": "ضمن ملخص",
+        "pending": "في الانتظار",
+        "sending": "جارٍ الإرسال",
+        "retrying": "إعادة المحاولة",
+        "sent": "أُرسلت",
+        "dead": "فشلت"
+    },
+    "account": {
+        "title": "حسابي في Slack",
+        "description": "اربط حسابك في Slack بمستخدمك في Inventoros للموافقة على الطلبات ورفضها من Slack. تُطبَّق صلاحياتك في Inventoros هناك.",
+        "linked": "الحسابات المرتبطة",
+        "none": "حسابك في Slack غير مرتبط بعد.",
+        "unlink": "إلغاء الربط",
+        "link": "ربط حساب Slack",
+        "app": "تطبيق Slack",
+        "member": "معرّف العضو الخاص بك في Slack",
+        "memberHelp": "في Slack: ملفك الشخصي، ثم قائمة النقاط الثلاث، ثم Copy member ID. يبدأ بالحرف U.",
+        "send": "أرسل لي تأكيدًا في Slack",
+        "how": "نرسل إليك رسالة مباشرة في Slack. لا يتم الربط إلا عند تأكيدك هناك، فلا يمكن لأحد ربط حساب شخص آخر.",
+        "noApps": "لا يوجد تطبيق Slack في مؤسستك يقبل الموافقات من Slack بعد. اطلب من المسؤول تفعيله."
+    },
+    "permissions": {
+        "manage": {
+            "label": "إدارة Slack",
+            "description": "ربط Slack، واختيار القنوات وقواعد التوجيه، وإرسال رسائل تجريبية، وإعادة إرسال عمليات التسليم الفاشلة"
+        },
+        "view_log": {
+            "label": "عرض سجل تسليم Slack",
+            "description": "معرفة الإشعارات التي أُرسلت إلى Slack وسبب فشل أي منها"
+        }
+    }
+}
