@@ -1,104 +1,105 @@
-# Inventoros plugin template
+# Slack for Inventoros
 
-The starting point for every Inventoros Official plugin. It is a small, working plugin called **Slack** that shows each part a real plugin needs, wired the way the portfolio conventions require ([docs/CONVENTIONS.md](docs/CONVENTIONS.md)).
+<img src="assets/icon.svg" alt="" width="64" height="64" align="right">
 
-| Part | Where |
-|------|-------|
-| Manifest (`requires`, UI bundle, portfolio metadata) | `plugin.json` |
-| PSR-4 autoloading without composer | `bootstrap.php` |
-| One registration class | `src/SlackPlugin.php` |
-| Migrations, run on activation and rolled back on delete | `database/migrations`, `src/Support/Migrations.php`, `hooks/` |
-| A permission, with a fallback for cores that cannot register one | `src/Support/Permissions.php` |
-| A settings page in Vue, built with Vite, using the app's layout and components | `ui/`, `src/Http/Controllers/SettingsController.php` |
-| A write route (`web` group, CSRF, sign-in) | `SlackPlugin::registerRoutes()` |
-| A sidebar item | `SlackPlugin::registerNavigation()` |
-| A hook listener that queues a job | `SlackPlugin::registerHooks()`, `src/Jobs/RecordActivity.php` |
-| An artisan command on the core scheduler | `src/Console/PruneActivityCommand.php`, `SlackPlugin::registerSchedule()` |
-| Server and browser translations | `lang/`, `ui/src/locales/` |
-| Tests that run inside Inventoros | `tests/`, `phpunit*.xml` |
-| CI, packaging and releases | `.github/workflows/`, `bin/` |
+Send inventory notifications from Inventoros to Slack channels. Share low-stock events, orders, approvals and stock adjustments where your team already follows operational updates.
+
+Set rules for the events you want to send and the channels that should receive them. Keep notification choices tied to the inventory work your team needs to follow.
+
+An Inventoros Official plugin. Free and open source (AGPL-3.0-or-later).
+
+![Channels and Slack apps](docs/screenshots/channels.png)
 
 ## Contents
 
-- [Requirements](#requirements)
-- [Start a new plugin](#start-a-new-plugin)
+- [Features](#features)
+- [Screenshots](#screenshots)
 - [Install](#install)
-- [Configure](#configure)
+- [Set up Slack](#set-up-slack)
+- [Permissions](#permissions)
+- [Compatibility](#compatibility)
+- [FAQ](#faq)
 - [Develop and test](#develop-and-test)
-- [Release](#release)
-- [Documentation](#documentation)
+- [License](#license)
 
-## Requirements
+## Features
 
-- Inventoros 2.0.0 or newer (`requires` in `plugin.json`)
-- PHP 8.4 or newer
-- Node 22 to build the UI bundle (not needed to install a released ZIP)
+- **Two ways to connect**: Slack incoming webhook URLs, a Slack app's bot token (`chat.postMessage`), or both. Tokens, signing secrets and webhook URLs are encrypted and never sent to the browser.
+- **Rules**: route each event type to a channel. Events: low stock (product, variant and per warehouse), out of stock, stock adjustments, orders created, approved, shipped and cancelled, purchase orders sent and received, approval requests and decisions, returns requested, shipments delivered, imports finished.
+- **Filters**: warehouse, category, minimum quantity and minimum value (for example, only adjustments of 50 units or 500 in value).
+- **Quiet hours** and **digests**: hold messages overnight, or batch them into an hourly or daily summary, in each rule's time zone.
+- **Block Kit messages** with the key facts and a button back to the record in Inventoros.
+- **Approve and reject from Slack** (optional): signed Slack requests, account links confirmed by the Slack member, and the user's own Inventoros permissions.
+- **Reliable delivery**: queued, never slowing Inventoros down; retries with backoff and Slack's `Retry-After`; a per-channel rate limit; a delivery log with a dead letter and resend.
+- Test messages, channel health, and the 14 languages Inventoros ships.
 
-## Start a new plugin
+## Screenshots
 
-```bash
-gh repo create Inventoros/plugin-my-thing --private --template Inventoros/plugin-template --clone
-cd plugin-my-thing
-php bin/rename.php --slug=my-thing --name="My Thing" --class=MyThing
-```
+| Rules | Editing a rule |
+|-------|----------------|
+| ![Rules](docs/screenshots/rules.png) | ![Rule editor](docs/screenshots/edit-rule.png) |
 
-`bin/rename.php` rewrites the namespace (`Inventoros\Plugins\MyThing`), the table prefix (`plg_my_thing_`), the permission, route, command and translation prefixes, and the file names that carry them. Review the diff, then replace the Slack features with your own.
+| Delivery log | My Slack account |
+|--------------|------------------|
+| ![Delivery log](docs/screenshots/delivery-log.png) | ![Account linking](docs/screenshots/account.png) |
 
 ## Install
 
-From a release: download `slack-X.Y.Z.zip` and upload it in **Plugins**, or install it from **Plugins > Marketplace** once it is listed. Then activate it.
+From the marketplace: **Plugins > Marketplace > Slack > Install**, then **Activate**.
 
-From source:
+From a release: download `slack-X.Y.Z.zip` from the [releases](https://github.com/Inventoros/plugin-slack/releases), upload it in **Plugins**, then activate it.
 
-```bash
-cd ui && npm ci && npm run build && cd ..
-cp -r . /path/to/inventoros/plugins/slack     # the folder name is the slug
-php artisan plugin:activate slack              # from the Inventoros root
-```
+Activation creates the plugin's tables (`plg_slack_*`). Two scheduled commands run from the Inventoros scheduler: `slack:flush` every minute (digests, quiet hours, retries) and `slack:prune` daily. Messages are sent by the queue worker; with the `sync` queue driver they are sent after the page response.
 
-Activation creates the plugin's tables. Deactivation keeps them. Deleting the plugin drops them and removes its permissions from roles; core data is never touched.
+Deleting the plugin drops its tables and removes its permissions from roles. Inventoros data is never touched.
 
-## Configure
+## Set up Slack
 
-Open **Slack** in the sidebar (admins, or users with the **Manage Slack** permission; on cores without plugin permissions, users with **Edit Settings**).
+The short version (the full guide, with the Slack app manifest, is in [docs/SETUP.md](docs/SETUP.md)):
 
-| Setting | Default | Effect |
-|---------|---------|--------|
-| Greeting | `Hello from Slack` | Shown on the settings page. |
-| Log low-stock alerts | off | Queues an activity line whenever a product drops to its minimum stock. |
+1. **Webhook only**: in a Slack app, turn on Incoming Webhooks, add one to a channel and paste the URL in **Slack > Add channel**.
+2. **Bot**: install a Slack app with the `chat:write` scope, add it in **Slack > Add Slack app** with its bot token, invite it to a channel and add a **Bot channel**.
+3. Click **Send test** on the channel.
+4. Open **Rules**, choose events, filters and timing.
+5. **Approvals from Slack** (optional): add the app's signing secret, tick **Approve and reject from Slack**, paste the **Interactivity request URL** into the Slack app, and have each approver link their account under **My Slack account**.
 
-Activity older than 30 days is deleted daily at 04:10 by `slack:prune-activity`, which needs the Inventoros scheduler running (cron on cPanel, the scheduler container in Docker).
+## Permissions
+
+| Permission | Allows |
+|------------|--------|
+| `slack.manage` (Manage Slack) | Apps, channels, rules, test messages, resending failed deliveries |
+| `slack.view_log` (View the Slack delivery log) | The delivery log, read only |
+
+Every signed-in user can link their own Slack account. Approving from Slack needs no plugin permission: it runs as the linked user through the core approvals service, so that user's `approve_*` permission, warehouse access and the self-approval rule apply exactly as on the web. On Inventoros versions without plugin permissions, both fall back to **Edit Settings**.
+
+## Compatibility
+
+- Inventoros 2.0.0 or newer, PHP 8.4 or newer.
+- Approval requests and decisions for purchase orders, stock adjustments and transfers, and finished imports, use the `approval_requested`, `approval_decided` and `import_finished` hooks added in [Inventoros#252](https://github.com/Inventoros/Inventoros/pull/252). On older cores the plugin installs and runs; those rules wait for the update and the pages say so. Sales order approvals and every other event work on all 2.0 cores.
+- The [Notify layer](docs/NOTIFY.md) (rules, digests, quiet hours, delivery log, retries) is shared by design with the Microsoft Teams plugin.
+
+## FAQ
+
+**Will a Slack outage slow Inventoros down?** No. Hooks only queue work; nothing waits for Slack, and failed messages retry in the background.
+
+**The same alert fired twice. Will Slack get it twice?** No. Each event has a dedupe key; a repeated hook or a retried job routes it once.
+
+**What happens to messages during quiet hours?** They are held and sent when quiet hours end: one held message as itself, several as one digest.
+
+**A channel shows "failed in a row".** Open the delivery log for the reason (for example `no_service` when a webhook was removed in Slack). Fix the channel, then **Resend** or **Resend all failed**.
+
+**Can someone approve as another user?** No. Requests must carry a valid Slack signature from the connected workspace, and a Slack member is linked to an Inventoros user only after that member confirms it in a direct message from the bot.
 
 ## Develop and test
 
-The tests boot a real Inventoros with the plugin activated through the normal lifecycle, so they need a core checkout:
-
 ```bash
-git clone https://github.com/Inventoros/Inventoros.git && cd Inventoros
-composer install && cp .env.example .env && php artisan key:generate
-git clone git@github.com:Inventoros/plugin-template.git plugins/slack
-(cd plugins/slack/ui && npm ci && npm run build)
-vendor/bin/phpunit -c plugins/slack/phpunit.xml          # SQLite
-vendor/bin/phpunit -c plugins/slack/phpunit.pgsql.xml    # PostgreSQL (DB_HOST etc. from env)
+cd ui && npm ci && npm run build && cd ..
+cp -r . /path/to/inventoros/plugins/slack
+cd /path/to/inventoros && composer install
+vendor/bin/phpunit -c plugins/slack/phpunit.xml        # also phpunit.mysql.xml, phpunit.pgsql.xml
 ```
 
-CI does the same against `INVENTOROS_REF` on SQLite, PostgreSQL and MySQL, runs the core's own plugin-system tests with the plugin installed, then builds the ZIP and installs, activates, deactivates and deletes it through the core installer (`bin/verify-package.php`).
-
-## Release
-
-1. Bump `version` in `plugin.json` (semver) and add a `## [X.Y.Z]` section to `CHANGELOG.md`.
-2. Tag and push: `git tag vX.Y.Z && git push origin vX.Y.Z`.
-3. The release workflow checks the tag against `plugin.json`, builds and verifies the ZIP, and attaches it with its sha256 to a GitHub release.
-4. The marketplace imports and signs it: `php artisan marketplace:import-release-asset slack <zip url>` on inventoros.com.
-
-`php bin/package.php` builds the same ZIP locally into `build/`.
-
-## Documentation
-
-- [docs/CONVENTIONS.md](docs/CONVENTIONS.md): repository layout, naming, testing, CI, packaging, licensing and the integration kit.
-- [docs/SDK-GAPS.md](docs/SDK-GAPS.md): what the Inventoros plugin SDK supports today and the extension points the portfolio still needs.
-- [docs/PLUGIN-MATRIX.md](docs/PLUGIN-MATRIX.md): every planned official plugin, its dependencies and build order.
-- The core guide: [docs/PLUGIN_DEVELOPMENT.md](https://github.com/Inventoros/Inventoros/blob/main/docs/PLUGIN_DEVELOPMENT.md).
+Slack is never called in tests: HTTP is faked. Browser tests and screenshots: see `e2e/playwright.config.ts`. Conventions: [docs/CONVENTIONS.md](docs/CONVENTIONS.md). Contributions: [CONTRIBUTING.md](CONTRIBUTING.md). Security: [SECURITY.md](SECURITY.md).
 
 ## License
 

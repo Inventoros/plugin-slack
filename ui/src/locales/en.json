@@ -37,7 +37,7 @@
         "name": "Name",
         "workspace": "Workspace",
         "botToken": "Bot token",
-        "botTokenHelp": "Starts with xoxb-. Needs the chat:write scope (and im:write for account links).",
+        "botTokenHelp": "Starts with xoxb-. Needs the chat:write scope.",
         "signingSecret": "Signing secret",
         "signingSecretHelp": "From Basic Information in your Slack app. Needed for approve and reject buttons.",
         "interactive": "Approve and reject from Slack",
