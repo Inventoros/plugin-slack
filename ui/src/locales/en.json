@@ -1,14 +1,209 @@
 {
+    "nav": {
+        "channels": "Channels",
+        "rules": "Rules",
+        "log": "Delivery log",
+        "account": "My Slack account"
+    },
+    "common": {
+        "add": "Add",
+        "edit": "Edit",
+        "delete": "Delete",
+        "save": "Save",
+        "saving": "Saving...",
+        "cancel": "Cancel",
+        "active": "Active",
+        "inactive": "Off",
+        "never": "Never",
+        "none": "None",
+        "confirmDelete": "Delete {name}? This cannot be undone.",
+        "optional": "Optional",
+        "keepBlank": "Leave blank to keep the saved value."
+    },
+    "limited": {
+        "title": "Some events need a newer Inventoros",
+        "body": "This Inventoros does not announce {events} yet. Rules for them are kept and start working after the update."
+    },
     "settings": {
         "title": "Slack",
-        "description": "Settings of the Slack plugin for your organization.",
-        "greeting": "Greeting",
-        "greetingHelp": "Shown at the top of this page.",
-        "logLowStock": "Log low-stock alerts",
-        "logLowStockHelp": "Adds a line to the activity log when a product drops to its minimum stock.",
-        "save": "Save settings",
-        "saving": "Saving...",
-        "activity": "Recent activity",
-        "noActivity": "Nothing has happened yet."
+        "description": "Send Inventoros events to Slack channels. Add a channel, then choose what it receives on the Rules tab.",
+        "connections": "Slack apps",
+        "connectionsHelp": "A Slack app with a bot token posts to any channel it is invited to, and can show approve and reject buttons. Incoming webhook channels do not need one.",
+        "addConnection": "Add Slack app",
+        "editConnection": "Edit Slack app",
+        "noConnections": "No Slack app yet. You only need one for bot channels or approval buttons.",
+        "name": "Name",
+        "workspace": "Workspace",
+        "botToken": "Bot token",
+        "botTokenHelp": "Starts with xoxb-. Needs the chat:write scope (and im:write for account links).",
+        "signingSecret": "Signing secret",
+        "signingSecretHelp": "From Basic Information in your Slack app. Needed for approve and reject buttons.",
+        "interactive": "Approve and reject from Slack",
+        "interactiveHelp": "Shows approve and reject buttons on approval requests. People must link their Slack account first, and their own Inventoros permissions apply.",
+        "interactionUrl": "Interactivity request URL",
+        "interactionUrlHelp": "Paste this into Interactivity and Shortcuts in your Slack app.",
+        "verified": "Verified",
+        "notVerified": "Not verified",
+        "verify": "Check token",
+        "stored": "Saved",
+        "missing": "Missing",
+        "channels": "Channels",
+        "channelsHelp": "Where messages go. Each channel has its own send rate limit and health.",
+        "addChannel": "Add channel",
+        "editChannel": "Edit channel",
+        "noChannels": "No channel yet. Add an incoming webhook or a bot channel.",
+        "kind": "Type",
+        "kindWebhook": "Incoming webhook",
+        "kindBot": "Bot channel",
+        "webhookUrl": "Incoming webhook URL",
+        "webhookUrlHelp": "https://hooks.slack.com/services/... from Incoming Webhooks in your Slack app.",
+        "connection": "Slack app",
+        "connectionWebhookHelp": "Optional: the app that created this webhook, to show approve and reject buttons.",
+        "slackChannel": "Slack channel",
+        "slackChannelHelp": "Channel ID (C0123ABC) or name. Invite the app to the channel first.",
+        "rate": "Messages per minute",
+        "rateHelp": "Extra messages wait for the next free slot. Slack allows about one per second per channel.",
+        "target": "Destination",
+        "health": "Health",
+        "healthy": "Healthy",
+        "failing": "{count} failed in a row",
+        "unused": "Not used yet",
+        "lastSuccess": "Last sent {when}",
+        "sendTest": "Send test",
+        "rulesCount": "Rules"
+    },
+    "rules": {
+        "title": "Rules",
+        "description": "Each rule sends the events you choose to one channel, filtered, at once or as a digest.",
+        "add": "Add rule",
+        "edit": "Edit rule",
+        "empty": "No rules yet. Add a channel first, then a rule.",
+        "name": "Name",
+        "channel": "Channel",
+        "events": "Events",
+        "filters": "Filters",
+        "filtersHelp": "Filters apply to the events that carry that information; other events in the rule are not filtered.",
+        "warehouses": "Warehouses",
+        "categories": "Categories",
+        "anyWarehouse": "Any warehouse",
+        "anyCategory": "Any category",
+        "minQuantity": "Minimum quantity",
+        "minQuantityHelp": "Units involved, for example the size of a stock adjustment.",
+        "minValue": "Minimum value",
+        "minValueHelp": "Money involved, for example an order total or an adjustment's value.",
+        "delivery": "Delivery",
+        "digest": "Send",
+        "digestOff": "Each event at once",
+        "digestHourly": "Hourly digest",
+        "digestDaily": "Daily digest",
+        "digestHour": "Daily digest at",
+        "quietHours": "Quiet hours",
+        "quietHelp": "Events during quiet hours are held and sent together when they end.",
+        "quietFrom": "From",
+        "quietTo": "To",
+        "timezone": "Time zone",
+        "schedule": "Schedule",
+        "immediate": "At once",
+        "dailyAt": "Daily at {hour}",
+        "quietSummary": "quiet {from} to {to}",
+        "noFilters": "No filters"
+    },
+    "groups": {
+        "stock": "Stock",
+        "orders": "Orders",
+        "purchasing": "Purchasing",
+        "approvals": "Approvals",
+        "returns": "Returns",
+        "shipping": "Shipping",
+        "imports": "Imports"
+    },
+    "events": {
+        "stock": {
+            "low": "Low stock",
+            "warehouse_low": "Low stock in a warehouse",
+            "variant_low": "Low stock (variant)",
+            "out": "Out of stock",
+            "adjusted": "Stock adjusted"
+        },
+        "order": {
+            "created": "Order created",
+            "approved": "Order approved",
+            "shipped": "Order shipped",
+            "cancelled": "Order cancelled"
+        },
+        "purchase_order": {
+            "sent": "Purchase order sent",
+            "received": "Purchase order received"
+        },
+        "approval": {
+            "requested": "Approval requested",
+            "decided": "Approval decided"
+        },
+        "return": {
+            "requested": "Return requested"
+        },
+        "shipment": {
+            "delivered": "Shipment delivered"
+        },
+        "import": {
+            "finished": "Import finished"
+        }
+    },
+    "log": {
+        "title": "Delivery log",
+        "description": "Every message sent to Slack, held for a digest, retried or failed. Failed messages can be sent again.",
+        "all": "All",
+        "allChannels": "All channels",
+        "when": "When",
+        "message": "Message",
+        "channel": "Channel",
+        "rule": "Rule",
+        "status": "Status",
+        "attempts": "Attempts",
+        "details": "Details",
+        "resend": "Resend",
+        "resendAll": "Resend all failed",
+        "empty": "Nothing here yet.",
+        "test": "Test message",
+        "digestOf": "Digest of {count} events",
+        "heldUntil": "Held until {when}",
+        "nextAttempt": "Next try {when}",
+        "sentAt": "Sent {when}",
+        "previous": "Previous",
+        "next": "Next",
+        "page": "Page {current} of {last}"
+    },
+    "status": {
+        "held": "Held",
+        "batched": "In a digest",
+        "pending": "Queued",
+        "sending": "Sending",
+        "retrying": "Retrying",
+        "sent": "Sent",
+        "dead": "Failed"
+    },
+    "account": {
+        "title": "My Slack account",
+        "description": "Link your Slack account to your Inventoros user to approve and reject requests from Slack. Your own Inventoros permissions apply there.",
+        "linked": "Linked accounts",
+        "none": "Your Slack account is not linked yet.",
+        "unlink": "Unlink",
+        "link": "Link a Slack account",
+        "app": "Slack app",
+        "member": "Your Slack member ID",
+        "memberHelp": "In Slack: your profile, the three dots menu, Copy member ID. It starts with U.",
+        "send": "Send me a confirmation in Slack",
+        "how": "We send you a direct message in Slack. The link is made only when you confirm it there, so nobody can link someone else's account.",
+        "noApps": "No Slack app in your organization accepts approvals from Slack yet. Ask an administrator to turn it on."
+    },
+    "permissions": {
+        "manage": {
+            "label": "Manage Slack",
+            "description": "Connect Slack, choose channels and routing rules, send test messages and resend failed deliveries"
+        },
+        "view_log": {
+            "label": "View the Slack delivery log",
+            "description": "See which notifications were sent to Slack and why any failed"
+        }
     }
 }
