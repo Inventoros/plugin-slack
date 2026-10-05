@@ -4,6 +4,18 @@ All notable changes to this plugin are documented here. The format follows [Keep
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-10-05
+
+### Changed
+
+- Route names are now `plg.slack.*`, and the pages and write actions sit under `/p/slack/` (settings move from `/slack` to `/p/slack`). Newer cores reserve unprefixed URIs for the application and refuse plugins that use them; update bookmarks after upgrading. Buttons in Slack messages sent by 1.0.0 still point at the old addresses. The interactivity Request URL, `/webhooks/plugins/slack/interactions/{connection}`, is unchanged.
+- The sidebar items are translated in all 14 languages on cores that translate plugin menu items.
+
+### Fixed
+
+- The pages stayed in English whatever language the user chose: the browser bundle shipped only the English messages. It now ships all 14.
+- CI installs the core's dependencies before placing the plugin in `plugins/`, so composer no longer warns about the plugin's classes.
+
 ## [1.0.0] - 2026-10-05
 
 ### Added
