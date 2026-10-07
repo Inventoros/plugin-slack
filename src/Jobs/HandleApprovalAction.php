@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Inventoros\Plugins\Slack\Jobs;
 
 use App\Exceptions\ApprovalException;
+use App\Models\User;
 use App\Services\ApprovalService;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
@@ -18,6 +19,7 @@ use Inventoros\Plugins\Slack\Notify\MessageContext;
 use Inventoros\Plugins\Slack\Services\Interactions;
 use Inventoros\Plugins\Slack\Slack\BlockKitFormatter;
 use Inventoros\Plugins\Slack\Slack\SlackApi;
+use Inventoros\Plugins\Slack\Support\Members;
 
 /**
  * Approves or rejects a request clicked in Slack, as the Inventoros user the
@@ -63,12 +65,16 @@ final class HandleApprovalAction implements ShouldQueue
             return;
         }
 
-        Auth::setUser($user);
+        // A clone: signing in outside a web request puts that instance back
+        // in its home organization, and $user must stay in the connection's.
+        Auth::setUser(clone $user);
 
         try {
-            $this->decision === 'approve'
-                ? $approvals->approve($user, $this->type, $this->id, null)
-                : $approvals->reject($user, $this->type, $this->id, (string) $this->notes);
+            // Inside the connection's organization: the linked user may be a
+            // member whose home organization is another one.
+            Members::runAs($user, (int) $connection->organization_id, fn (User $member) => $this->decision === 'approve'
+                ? $approvals->approve($member, $this->type, $this->id, null)
+                : $approvals->reject($member, $this->type, $this->id, (string) $this->notes));
         } catch (ApprovalException $e) {
             $slack->respond($this->responseUrl, self::ephemeral($e->getMessage()));
 

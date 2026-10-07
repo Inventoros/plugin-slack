@@ -10,6 +10,7 @@ use Illuminate\Support\Facades\DB;
 use Inventoros\Plugins\Slack\Models\Connection;
 use Inventoros\Plugins\Slack\Models\UserLink;
 use Inventoros\Plugins\Slack\Slack\Mrkdwn;
+use Inventoros\Plugins\Slack\Support\Members;
 use Throwable;
 
 /**
@@ -42,7 +43,8 @@ final class Interactions
     /**
      * Confirm a link from a signed click. Returns the linked user, or null
      * when the token is invalid, expired, for another connection or member,
-     * or names a user outside the connection's organization.
+     * or names a user who is not a member of the connection's organization.
+     * The user returned works in that organization.
      */
     public static function confirmLink(Connection $connection, string $token, string $team, string $member): ?User
     {
@@ -59,7 +61,7 @@ final class Interactions
             return null;
         }
 
-        $user = User::query()->whereKey((int) ($data['u'] ?? 0))->where('organization_id', $connection->organization_id)->first();
+        $user = Members::userIn((int) ($data['u'] ?? 0), (int) $connection->organization_id);
         if ($user === null) {
             return null;
         }
@@ -84,7 +86,8 @@ final class Interactions
 
     /**
      * The Inventoros user a Slack member is linked to on this connection,
-     * still in the connection's organization.
+     * working in the connection's organization, or null when they are no
+     * longer a member of it.
      */
     public static function userFor(Connection $connection, string $team, string $member): ?User
     {
@@ -98,7 +101,7 @@ final class Interactions
             return null;
         }
 
-        return User::query()->whereKey($link->user_id)->where('organization_id', $connection->organization_id)->first();
+        return Members::userIn((int) $link->user_id, (int) $connection->organization_id);
     }
 
     /**
