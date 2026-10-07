@@ -4,6 +4,12 @@ All notable changes to this plugin are documented here. The format follows [Keep
 
 ## [Unreleased]
 
+## [1.0.2] - 2026-10-07
+
+### Fixed
+
+- Linking a Slack account, the link confirmation message and approving or rejecting from Slack now work for users who belong to the organization through a membership rather than as their home organization (Multi-Company, 3PL operator staff). The decision runs inside the connection's organization. Users who are not members are still refused.
+
 ## [1.0.1] - 2026-10-05
 
 ### Changed

@@ -74,6 +74,7 @@ Every signed-in user can link their own Slack account. Approving from Slack need
 
 ## Compatibility
 
+- On cores with organization memberships (Inventoros#257) members who joined from another organization are included; older cores use the home organization only.
 - Inventoros 2.0.0 or newer, PHP 8.4 or newer.
 - Approval requests and decisions for purchase orders, stock adjustments and transfers, and finished imports, use the `approval_requested`, `approval_decided` and `import_finished` hooks added in [Inventoros#252](https://github.com/Inventoros/Inventoros/pull/252). On older cores the plugin installs and runs; those rules wait for the update and the pages say so. Sales order approvals and every other event work on all 2.0 cores.
 - The [Notify layer](docs/NOTIFY.md) (rules, digests, quiet hours, delivery log, retries) is shared by design with the Microsoft Teams plugin.
