@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Inventoros\Plugins\Slack\Slack;
 
+use Carbon\CarbonImmutable;
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Http\Client\Response;
 use Illuminate\Support\Facades\Http;
@@ -153,8 +154,21 @@ final class SlackApi
 
     private function retryAfter(Response $response): ?int
     {
-        $header = $response->header('Retry-After');
+        $header = trim((string) $response->header('Retry-After'));
 
-        return is_numeric($header) ? max(1, (int) $header) : null;
+        if ($header === '') {
+            return null;
+        }
+        if (is_numeric($header)) {
+            return max(1, (int) ceil((float) $header));
+        }
+
+        try {
+            $at = CarbonImmutable::createFromFormat('D, d M Y H:i:s \G\M\T', $header, 'UTC');
+        } catch (Throwable) {
+            return null;
+        }
+
+        return $at === null ? null : max(1, (int) ceil(CarbonImmutable::now()->diffInSeconds($at, false)));
     }
 }

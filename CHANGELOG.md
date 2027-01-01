@@ -4,6 +4,14 @@ All notable changes to this plugin are documented here. The format follows [Keep
 
 ## [Unreleased]
 
+### Fixed
+
+- Delivery retries honour HTTP dates and round fractional Retry-After delays up to a whole second.
+
+- Overnight quiet hours ending in the skipped spring hour no longer delay the following night's messages by an extra hour.
+
+- Daily digests return to the selected local hour on the day after a spring clock change.
+
 ## [1.0.2] - 2026-10-07
 
 ### Fixed

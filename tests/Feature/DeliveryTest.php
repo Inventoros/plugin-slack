@@ -64,6 +64,21 @@ final class DeliveryTest extends TestCase
         $this->assertSame(1, $delivery->channel->fresh()->consecutive_failures > 0 ? 1 : 0);
     }
 
+    public function test_a_retry_after_given_as_a_date_is_honoured(): void
+    {
+        $this->freezeTime();
+        Http::fake(['hooks.slack.com/*' => Http::response('', 429, ['Retry-After' => now()->addSeconds(90)->toRfc7231String()])]);
+
+        $this->assertSame(90, $this->send($this->pendingDelivery()));
+    }
+
+    public function test_a_fractional_delay_is_rounded_up(): void
+    {
+        Http::fake(['hooks.slack.com/*' => Http::response('', 429, ['Retry-After' => '2.8'])]);
+
+        $this->assertSame(3, $this->send($this->pendingDelivery()));
+    }
+
     public function test_a_429_waits_exactly_as_long_as_slack_asks(): void
     {
         Http::fake(['hooks.slack.com/*' => Http::response('rate_limited', 429, ['Retry-After' => '17'])]);
